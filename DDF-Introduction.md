@@ -20,9 +20,9 @@ Anything between quotes '"' is parsed verbatim such as `"MAP01: Containment area
 
 The main structure to define an object is
 
-`[name]`\
-`param1=data1;`\
-`param2=data2;`
+    [name]
+    param1=data1;
+    param2=data2
  
 The name of the object is the name used to refer to it. Names should be unique, since when there are two entries with the same the later one will override the earlier one. The values of param1, data1, etc. are dependent on what type of object you are trying to define. Each line in the object's definition (other than the name) needs to end with a semicolon.
 
