@@ -1,3 +1,5 @@
+## Introduction
+
 Doom Definition Files are EDGE-Classic's answer to DehackEd (a utility that allowed you to alter the gameplay of Doom and Doom 2), being much easier to learn while capable of more extensive and complex modifications.
 
 This guide to DDF is probably best used in one of two ways. If you have already used DDF extensively, you can search through it to check the correct usage of a command, or to review new features. However, if this is your first introduction to DDF, this guide will probably be more effective if you read it in conjunction with the relevant DDF categories in the sidebar. That way, you can see how all the various commands are structured and get a good understanding of how all the different files work. 
