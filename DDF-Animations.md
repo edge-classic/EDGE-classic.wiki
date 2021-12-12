@@ -24,25 +24,25 @@ The full animation sequence consists of all the flats / textures in the WAD file
 
 You should make sure that you don't muddle up your entries in the wad, e.g.
 
-    `MYANIMB`
-    `MYANIMA`
-    `MYANIMC`
+    MYANIMB
+    MYANIMA
+    MYANIMC
 
 rather than
 
-    `MYANIMA`
-    `MYANIMB`
-    `MYANIMC`
+    MYANIMA
+    MYANIMB
+    MYANIMC
 
 If you don't do your flats/ textures properly, EDGE-Classic will give you an error message.
 
 You can also use quotes around names with an underscore in it:
 
-    `[MY_ANIM]`
-    `TYPE  = FLAT;`
-    `FIRST = "MY_AN_1";`
-    `LAST  = "MY_AN_2";`
-    `SPEED = 8T;`
+    [MY_ANIM]
+    TYPE  = FLAT;
+    FIRST = "MY_AN_1";
+    LAST  = "MY_AN_2";
+    SPEED = 8T;
 
 If you leave out the quotes, DDF converts an underscore to a space, so the name MY_AN_1 would be read as "MY AN 1". The other obvious solution is to never use an underscore in texture names you plan on animating.
 
@@ -50,16 +50,16 @@ If you leave out the quotes, DDF converts an underscore to a space, so the name 
 
 The following are examples of complete animation entries:
 
-    `[NUKAGE1]`
-    `TYPE = FLAT; // floor or ceiling animation`
-    `FIRST = "NUKAGE1";`
-    `LAST = "NUKAGE3";`
-    `SPEED = 8T;`
-    `[WALL_BLUE]`
-    `TYPE = TEXTURE; // wall animation`
-    `FIRST = "TEXTURE1";`
-    `LAST = "TEXTURE3";`
-    `SPEED = 8T;`
+    [NUKAGE1]
+    TYPE = FLAT; // floor or ceiling animation
+    FIRST = "NUKAGE1";
+    LAST = "NUKAGE3";
+    SPEED = 8T;
+    [WALL_BLUE]
+    TYPE = TEXTURE; // wall animation
+    FIRST = "TEXTURE1";
+    LAST = "TEXTURE3";
+    SPEED = 8T;
 \
 \
 \
