@@ -113,7 +113,7 @@ ATTACK_CLASS=U; or ATTACK_CLASS=UV;</td>
 
 <td>[integer]</td>
 
-<td>The target must be inside this fixed range, or the attacking creature won't bother shooting, but will attempt to get closer. In player weapon attacks, this is used for autoaim purposes. (removing this value will permanently disable autoaim on that weapon) Close attacks must have an ATTACKRANGE to work properly. Make sure the attackrange is greater than the creature's radius.</td>
+<td>The target must be inside this fixed range, or the attacking creature won't bother shooting, but will attempt to get closer. In player weapon attacks, this is used for autoaim purposes. (removing this value will permanently disable autoaim on that weapon) Close attacks must have an ATTACKRANGE to work properly. Make sure the attack range is greater than the creature's radius.</td>
 
 </tr>
 
@@ -164,7 +164,7 @@ ATTACK_CLASS=U; or ATTACK_CLASS=UV;</td>
 <td>[STATE]</td>
 
 <td>The custom states to be used (defined in things.ddf) when this attack causes the death of a creature. Ideal for having a flamethrower attack which sets the monster on fire!  
-Example of use: In the attack you have DAMAGE.DEATH_STATE=BURNKILL and in your monsters DDF entry you create a STATES(BURNKILL)=... with some burning monsters sprites.</td>
+Example of use: In the attack you have DAMAGE.DEATH_STATE=BURNKILL and in your monsters DDF entry you create a STATES(BURNKILL)=... with some burning monster's sprites.</td>
 
 </tr>
 
@@ -214,7 +214,7 @@ Example of use: In the attack you have DAMAGE.DEATH_STATE=BURNKILL and in your m
 
 <td>[float]</td>
 
-<td>On it's own this command sets a fixed amount of damage done by the attack. It can also be combined with either the DAMAGE.MAX or DAMAGE.ERROR commands to allow a range of possible damage values.</td>
+<td>On its own, this command sets a fixed amount of damage done by the attack. It can also be combined with either the DAMAGE.MAX or DAMAGE.ERROR commands to allow a range of possible damage values.</td>
 
 </tr>
 
@@ -658,7 +658,7 @@ Note: old QUADRATIC and LINEAR types have been deprecated.</td>
 ## States
 
 <a name="states">Each named STATES entry defines an animation sequence to play when an attack is in progress, as well as calling the actions required at the appropriate frames in the animation. These consist of a series of states, which are individual frames of the animation. A state is defined like this:  
-   `Sprite:Frame:Tics:Bright:Action`  
+`Sprite:Frame:Tics:Bright:Action`  
 as follows:</a>
 
 <a name="states">
@@ -901,8 +901,8 @@ In DDF, player and monster attacks are completely interchangeable. You could mak
 ## Attack Specials
 
 These are flags that are used to modify an attack in some way.  
-You can combine one or more terms as such  
-ATTACK_SPECIAL=NEED_SIGHT,FACE_TARGET;
+You can combine one or more terms such as  
+`ATTACK_SPECIAL=NEED_SIGHT,FACE_TARGET;`
 
 <table border="1" cellspacing="0" cellpadding="2">
 
@@ -1019,7 +1019,7 @@ ATTACK_SPECIAL=NEED_SIGHT,FACE_TARGET;
 ## Projectile Specials
 
 Used in a very similar way to ATTACK_SPECIAL.  
-For example PROJECTILE_SPECIAL=MISSILE, DROPOFF, NOBLOCKMAP;
+For example `PROJECTILE_SPECIAL=MISSILE, DROPOFF, NOBLOCKMAP;`
 
 <table border="1" cellspacing="0" cellpadding="2">
 
@@ -1427,7 +1427,7 @@ The following actions can be used in the attacks.ddf STATES:
 
 ## Examples
 
-The following are examples of complete weapon entries:
+The following are examples of complete attack entries:
 
     [PLAYER_SHOTGUN]
     ATTACKTYPE=SHOT;
