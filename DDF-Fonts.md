@@ -38,3 +38,4 @@ Where the FONTPxx names above are the patch names.  For ranges it is the first p
 \
 \
 \
+_DDF docs written by Andy Baker and Ziggy Gnarly, with updates by Andrew Apted, Andy Brewood and Luke Brennan. © EDGE Team, et al. 1998 - 2021._
