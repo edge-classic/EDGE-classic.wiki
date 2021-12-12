@@ -5,7 +5,7 @@ Anims.ddf allows you to change floor and ceiling animation or wall animation seq
 Names should be descriptive, but are used in the map editor when adding animations to your maps, so should be no longer than 8 characters (without spaces).
  
 
-### COMMANDS
+### Commands
 
 The commands used for animation entries are as follows:
 
@@ -18,7 +18,7 @@ SPEED |	[time] | The time to display each frame in tics(T). Where 8T is normal D
 SEQUENCE | [string] | Use it to specify the full animation sequence. Names cannot be used twice. For example: SEQUENCE = TEX1, TEX2, TEX3, TEX5, TEX8. If the animation if a GRAPHIC type, then you MUST use SEQUENCE!
  
 
-### NOTES
+### Notes
 
 The full animation sequence consists of all the flats / textures in the WAD file between the first and last entry.
 
@@ -44,7 +44,7 @@ You can also use quotes around names with an underscore in it:\
 
 If you leave out the quotes, DDF converts an underscore to a space, so the name MY_AN_1 would be read as "MY AN 1". The other obvious solution is to never use an underscore in texture names you plan on animating.
 
-### EXAMPLES
+### Examples
 
 The following are examples of complete animation entries:
 
