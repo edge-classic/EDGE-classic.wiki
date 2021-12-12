@@ -14,7 +14,7 @@ specify those with the `-file` parameter, like so:
 ## Currently Supported Games
 * Full Support (Can be completed, all gameplay features present, minor or no bugs):
   * Doom 1/The Ultimate Doom/Freedoom Phase 1
-  * Doom2/Freedoom Phase 2
+  * Doom 2/Freedoom Phase 2
   * Final Doom
   * HacX version 1.2
   * Harmony
