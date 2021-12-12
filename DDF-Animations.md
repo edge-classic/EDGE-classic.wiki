@@ -110,34 +110,17 @@ If you leave out the quotes, DDF converts an underscore to a space, so the name 
 
 The following are examples of complete animation entries:
 
-<table width="95%" border="1" cellspacing="0" cellpadding="3" frame="box" bgcolor="#00AEEA">
+    [NUKAGE1]  
+    TYPE = FLAT; // floor or ceiling animation  
+    FIRST = "NUKAGE1";  
+    LAST = "NUKAGE3";  
+    SPEED = 8T;  
 
-<tbody>
-
-<tr>
-
-<td><font size="2">[NUKAGE1]  
-TYPE = FLAT; // floor or ceiling animation  
-FIRST = "NUKAGE1";  
-LAST = "NUKAGE3";  
-SPEED = 8T;  
-</font>
-
-<font size="2">[WALL_BLUE]  
-TYPE = TEXTURE; // wall animation  
-FIRST = "TEXTURE1";  
-LAST = "TEXTURE3";  
-SPEED = 8T;  
-</font>
-
-</td>
-
-</tr>
-
-</tbody>
-
-</table>
-
+    [WALL_BLUE]  
+    TYPE = TEXTURE; // wall animation  
+    FIRST = "TEXTURE1";  
+    LAST = "TEXTURE3";  
+    SPEED = 8T;
 \
 \
 \
