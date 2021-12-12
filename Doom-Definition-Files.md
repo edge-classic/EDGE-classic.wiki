@@ -1,4 +1,4 @@
-# Doom Definition Files
+# DDF Introduction
 
 DDF is EDGE-Classic's answer to DehackEd (a utility that allowed you to alter the gameplay of Doom and Doom 2), being much easier to learn while capable of more extensive and complex modifications.
 
