@@ -7,7 +7,7 @@ Assuming that you don't have a graphical launcher (such as [Doom P.A.L](http://f
 `edge-classic.exe -iwad path/to/game/iwad`
 
 Where the iwad file is DOOM.WAD, DOOM2.WAD, or any other IWAD supported by EDGE-Classic. If you want to run mods or additional maps,  
-specify those with the `-file` parameter, as so:
+specify those with the `-file` parameter, like so:
 
 `edge-classic.exe -iwad /path/to/game/iwad -file /path/to/pwad`
 
