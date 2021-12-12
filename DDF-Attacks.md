@@ -1,6 +1,6 @@
 Attacks are stored in the DDFATK data lump, or attacks.ddf.
 
-Attacks.ddf allows you to define and modify all weapon and creature attacks in EDGE, as well as using them for ejecting shell cases, or spawning gibs. Each entry consists of a unique name, enclosed in square brackets, plus a series of commands that specify the type and characteristics of the attack.
+DDFATK allows you to define and modify all weapon and creature attacks in EDGE, as well as using them for ejecting shell cases, or spawning gibs. Each entry consists of a unique name, enclosed in square brackets, plus a series of commands that specify the type and characteristics of the attack.
 
 The attack name should be descriptive of what it does and/or who uses it, and is referred to in the DDFWEAP/weapons.ddf and DDFTHING/things.ddf files.
 
