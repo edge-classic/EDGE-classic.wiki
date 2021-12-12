@@ -1,1 +1,1 @@
-Welcome to the EDGE-classic wiki!
+Welcome to the EDGE-classic wiki (under construction)!
