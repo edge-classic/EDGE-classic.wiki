@@ -46,7 +46,7 @@ You can also create new entries. If you made a flamethrower, you could create a 
 
 You will usually edit this file to add pickup messages for new items, weapons etc, or to change the map descriptions (seen in the left hand corner when you are looking at the automap during a game - usually after pressing the tab key).
 
-<font size="+1">**Example**</font>
+## Example
 
 The Following is a an example of an [ENGLISH] language entry for Doom 2, with comments marking all the sections and what they are for. Where an entry is referred to from another ddf file, that file name is indicated in the comment.
 
