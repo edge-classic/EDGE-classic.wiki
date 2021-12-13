@@ -113,7 +113,7 @@ You should also note that only walking, firing and pain states have rotations. T
 
 In EDGE-Classic, it is possible to add as many animation frames as you desire. In this example, the firing sequence is frames E and F (which is all that was possible with doom) However, such limits don't apply with DDF. if you wished, you could make a firing sequence that spanned 3, 4 or as many frames as you wished.
 
-**7) <u>We now have all our graphics and sounds, so we now need to make our monster code. Open EDGE's existing THINGS.DDF, PAGE DOWN to the bottom to add new stuff.</u>**
+**7) <u>We now have all our graphics and sounds, so we now need to make our monster code. Open EDGE-Classic's existing THINGS.DDF, PAGE DOWN to the bottom to add new stuff.</u>**
 
 Add the following (no word wrap either):
 
