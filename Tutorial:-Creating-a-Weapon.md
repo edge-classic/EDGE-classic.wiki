@@ -243,8 +243,4 @@ If you do this, you'll need to run it as such:
 \
 \
 \
-DDF docs written by Andy Baker and Ziggy Gnarly, with updates by Andrew Apted, Andy Brewood and Luke Brennan.<BR>
-Site design by Fanatic (with graphics and modifications by Ziggy Gnarly). Problems with the docs, errors and comments should be directed to the EDGE team.<P>
-&copy; EDGE Team 1998 - 2021.
-</body>
-</html>
+_The original DDF docs were written by Andy Baker and Ziggy Gnarly, with updates by Andrew Apted, Andy Brewood and Luke Brennan. © EDGE Team, et al. 1998 - 2021._
