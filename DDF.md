@@ -60,5 +60,4 @@ This might be a lot to process at first, especially to the new modder. As you be
 \
 \
 \
-_The original DDF docs were written by Andy Baker and Ziggy Gnarly, with updates by Andrew Apted, Andy Brewood and Luke Brennan._
-_© EDGE Team, et al. 1998 - 2021._
+_The original DDF docs were written by Andy Baker and Ziggy Gnarly, with updates by Andrew Apted, Andy Brewood and Luke Brennan. © EDGE Team, et al. 1998 - 2021._
