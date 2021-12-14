@@ -363,3 +363,7 @@ custom DDF files to play with your new creature in the game.
 If you do this, you'll need to run it as such:
 
 `edge-classic.exe -ddf [directory where you store your DDF files] -file [wadname].wad`
+\
+\
+\
+_DDF docs written by Andy Baker and Ziggy Gnarly, with updates by Andrew Apted, Andy Brewood and Luke Brennan. © EDGE Team, et al. 1998 - 2021._
