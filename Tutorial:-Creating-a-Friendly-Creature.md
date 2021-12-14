@@ -197,266 +197,169 @@ have a four character name suffixed with a frame character, and a zero
 file that we already have our sounds in, and name them as
 such:</b></u>
 
--All sprites will have the 4 character name Q2FM
--the walking / chase states are frames A to D. <br> format is A1, A2A8, A3A7, A4A6, A5
--the attack states are frames E and F. <br> format is E1, E2E8, E3E7, E4E6, E5
--the pain state is frame G.<br> format is G1, G2G8, G3G7, G4G6, G5
+- All sprites will have the 4 character name Q2FM
+- The walking / chase states are frames A to D. <br> format is A1, A2A8, A3A7, A4A6, A5
+- The attack states are frames E and F. <br> format is E1, E2E8, E3E7, E4E6, E5
+- The pain state is frame G.<br> format is G1, G2G8, G3G7, G4G6, G5
+- The death states are frames H to N.<br> format is H0, I0, J0 etc
+- The overkill states are frames O to W.<br>format is O0, P0, Q0 etc
 
--the death states are frames H to N.<br> format is H0, I0, J0 etc
-<p>
-
--the overkill states are frames O to W.<br>format is O0, P0, Q0 etc
-<p>
-
-</blockquote>
-
-In EDGE, it is possible to add as many animation frames as you desire.
+In EDGE-Classic, it is possible to add as many animation frames as you desire.
 In this example, the firing sequence is frames E and F (which is all
 that was possible with doom) However, such limits don't apply with
 DDF. if you wished, you could make a firing sequence that spanned 3, 4
 or as many frames as you wished. 
-<p>
 
 <b>7) <u>We now have all our graphics and sounds, so we now need to
-make our monster code. Open EDGE's existing THINGS.DDF, PAGE DOWN to
+make our monster code. Open EDGE-Classics's existing DDFTHING, PAGE DOWN to
 the bottom to add new stuff.</b></u>
-
-<p>
 
 The code will vary considerably from the monster made in tutorial #2.
 Firstly, this monster has three seperate attacks which we will have to
 manage. We will also have to add some different action pointers so
 that our friendly monster will attack other monsters (rather than
 us!)
-<p>
 
 Add the following (no word wrap either):
-<p>
-<table BORDER=1 width=95% CELLSPACING=0 CELLPADDING=2 FRAME="box">
-<TR><TD>
-<font size=2>
-<br>
 
-[Q2FEMALE:888] // thing's name and number (used by map editor)<br>
+    [Q2FEMALE:888] // thing's name and number (used by map editor)
+    SPAWNHEALTH=80; // starting health
+    REACTION_TIME=0.1; // she will move and fire quickly after spotting a  monster
+    RADIUS=20;
+    HEIGHT=56;
+    SPEED=12; // quite a bit quicker than other monsters)
+    MASS=80; // slimmer than the average marine!
+    PAINCHANCE=50%; // 0% means monster never goes into pain, 100% is always
+    SPECIAL=SOLID,SHOOTABLE; // monster will block you, and can be shot. Note that we don't use count_as_kill
+    MINATTACK_CHANCE=60%; // chance that the monster will move or shoot.
+    1% = move, 100% = shoot
+    CASTORDER=19; // monster can be seen in cast list at end of map30 in doom2
+    BLOOD=BLOOD; // when shot, the monster will use the animation 'blood', defined in DDFTHING
+    SIDE=1; // this means that the friendly monster will support player 1.
+            // This tag is vital - without it the friendly monster won't attack
+            // anything.  Possible values are 1, 2, 4 , 8, 16, 32, 64 and 128 - which
+            // represent player 1 to 8 respectively. These numbers can be combined,
+            // so side=6 would mean the creature would support player 2 <U>and</U> 3.
+    PALETTE_REMAP=PLAYER_DULL_RED; // changes green clothes to red...
+    DROPITEM=CELLS; // drops plasma cells when killed
+    RESPAWN_EFFECT=RESPAWN_FLASH; // uses the animation respawn_flash when respawns
+    ACTIVE_SOUND=POSACT; // used by former human
+    DEATH_SOUND="QFDIE?"; // question mark is a wildcard. If sounds with the prefix QMDIE exist, one will be chosen at random
+    PAIN_SOUND=QFPAIN;
+    SIGHTING_SOUND="POSIT?"; // when the creature sees you
+    RANGE_ATTACK=QF_TRACKER_L; // calls our previously defined attacks
+    SPARE_ATTACK=QF_TRACKER_R;
+    CLOSE_ATTACK=QF_CLOSECOMBAT;
+    STATES(IDLE)=Q2FM:A:3:NORMAL:SUPPORT_MEANDER, // support_meander makes monster attack enemy monsters
+                    Q2FM:A:3:NORMAL:SUPPORT_MEANDER,
+                    Q2FM:B:3:NORMAL:SUPPORT_MEANDER,
+                    Q2FM:B:3:NORMAL:SUPPORT_MEANDER,
+                    Q2FM:C:3:NORMAL:SUPPORT_MEANDER,
+                    Q2FM:C:3:NORMAL:SUPPORT_MEANDER,
+                    Q2FM:D:3:NORMAL:SUPPORT_MEANDER,
+                    Q2FM:D:3:NORMAL:SUPPORT_MEANDER;
 
-SPAWNHEALTH=80; // starting health<br>
+    STATES(CHASE)=Q2FM:A:4:NORMAL:CHASE, // chase directs monster to pursue targets
+                    Q2FM:A:4:NORMAL:CHASE,
+                    Q2FM:B:4:NORMAL:CHASE,
+                    Q2FM:B:4:NORMAL:CHASE,
+                    Q2FM:C:4:NORMAL:CHASE,
+                    Q2FM:C:4:NORMAL:CHASE,
+                    Q2FM:D:4:NORMAL:CHASE,
+                    Q2FM:D:4:NORMAL:CHASE;
 
-REACTION_TIME=0.1; // she will move and fire quickly after spotting a  monster<br>
+    STATES(MELEE)=Q2FM:E:10:NORMAL:FACETARGET,
+                    Q2FM:F:6:BRIGHT:CLOSE_ATTACK,
+                    Q2FM:E:6:BRIGHT:CLOSE_ATTACK,
+                    Q2FM:F:2:NORMAL:REFIRE_CHECK, #CHASE; // goes to chase states
 
-RADIUS=20; <br>
+    STATES(MISSILE)=Q2FM:E:10:NORMAL:FACETARGET,
+                    Q2FM:F:6:BRIGHT:RANGE_ATTACK, // fire left attack
+                    Q2FM:E:6:NORMAL:NOTHING,
+                    Q2FM:F:6:BRIGHT:SPARE_ATTACK, // fire right attack
+                    Q2FM:F:2:NORMAL:REFIRE_CHECK, #MISSILE:1; // loops back to frame 1 of missile_states. 
+                                                              //Refire check makes the monster check if the target has moved or died...
 
-HEIGHT=56;<br>
+    STATES(PAIN)=Q2FM:G:3:NORMAL:NOTHING,
+                    Q2FM:G:3:NORMAL:MAKEPAINSOUND,#CHASE; // plays QMPAIN
 
-SPEED=12; // quite a bit quicker than other monsters)<br>
+    STATES(DEATH)=Q2FM:H:5:NORMAL:NOTHING,
+                    Q2FM:I:5:NORMAL:MAKEDEATHSOUND, // plays QMDIE1 or QMDIE2
+                    Q2FM:J:5:NORMAL:MAKEDEAD, // monster is now dead and cannot react to anything
+                    Q2FM:K:5:NORMAL:NOTHING,
+                    Q2FM:L:5:NORMAL:NOTHING,
+                    Q2FM:M:5:NORMAL:NOTHING,
+                    Q2FM:N:-1:NORMAL:NOTHING;
 
-MASS=80; // slimmer than the average marine!<br>
+    STATES(OVERKILL)=Q2FM:O:5:NORMAL:NOTHING,
+                    Q2FM:P:5:NORMAL:MAKEOVERKILLSOUND, // plays slop sound
+                    Q2FM:Q:5:NORMAL:MAKEDEAD,
+                    Q2FM:R:5:NORMAL:NOTHING,
+                    Q2FM:S:5:NORMAL:NOTHING,
+                    Q2FM:T:5:NORMAL:NOTHING,
+                    Q2FM:U:5:NORMAL:NOTHING,
+                    Q2FM:V:5:NORMAL:NOTHING,
+                    Q2FM:W:-1:NORMAL:NOTHING;
 
-PAINCHANCE=50%; // 0% means monster never goes into pain, 100% is always<br>
-
-SPECIAL=SOLID,SHOOTABLE; // monster will block you, and can be shot. Note that we don't use count_as_kill<br>
-
-MINATTACK_CHANCE=60%; // chance that the monster will move or shoot.
-1% = move, 100% = shoot<br>
-
-CASTORDER=19; // monster can be seen in cast list at end of map30 in doom2<br>
-
-BLOOD=BLOOD; // when shot, the monster will use the animation 'blood', defined in things.ddf<br>
-
-SIDE=1; // this means that the friendly monster will support player 1.
-This tag is vital - without it the friendly monster won't attack
-anything.  Possible values are 1, 2, 4 , 8, 16, 32, 64 and 128 - which
-represent player 1 to 8 respectively. These numbers can be combined,
-so side=6 would mean the creature would support player 2 <U>and</U> 3.<br>
-
-PALETTE_REMAP=PLAYER_DULL_RED; // changes green clothes to red...<br>
-
-DROPITEM=CELLS; // drops plasma cells when killed<br>
-
-RESPAWN_EFFECT=RESPAWN_FLASH; // uses the animation respawn_flash when respawns<br>
-
-ACTIVE_SOUND=POSACT; // used by former human<br>
-
-DEATH_SOUND="QFDIE?"; // question mark is a wildcard. If sounds with the prefix QMDIE exist, one will be chosen at random<br>
-
-PAIN_SOUND=QFPAIN;<br>
-
-SIGHTING_SOUND="POSIT?"; // when the creature sees you<br>
-
-RANGE_ATTACK=QF_TRACKER_L; // calls our previously defined attacks<br>
-SPARE_ATTACK=QF_TRACKER_R;<br>
-CLOSE_ATTACK=QF_CLOSECOMBAT;
-<p>
-
-STATES(IDLE)=Q2FM:A:3:NORMAL:SUPPORT_MEANDER, // support_meander makes monster attack enemy monsters<BR>
-&nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp Q2FM:A:3:NORMAL:SUPPORT_MEANDER,<BR>
-&nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp Q2FM:B:3:NORMAL:SUPPORT_MEANDER,<BR>
-&nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp Q2FM:B:3:NORMAL:SUPPORT_MEANDER,<BR>
-&nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp Q2FM:C:3:NORMAL:SUPPORT_MEANDER,<BR>
-&nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp Q2FM:C:3:NORMAL:SUPPORT_MEANDER,<BR>
-&nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp Q2FM:D:3:NORMAL:SUPPORT_MEANDER,<BR>
-&nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp Q2FM:D:3:NORMAL:SUPPORT_MEANDER;<BR>
-<br>
-
-STATES(CHASE)=Q2FM:A:4:NORMAL:CHASE, // chase directs monster to pursue targets<br>
-&nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp Q2FM:A:4:NORMAL:CHASE,<br>
-&nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp Q2FM:B:4:NORMAL:CHASE,<br>
-&nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp Q2FM:B:4:NORMAL:CHASE,<br>
-&nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp Q2FM:C:4:NORMAL:CHASE,<br>
-&nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp Q2FM:C:4:NORMAL:CHASE,<br>
-&nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp Q2FM:D:4:NORMAL:CHASE,<br>
-&nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp Q2FM:D:4:NORMAL:CHASE;<br>
-<br>
-
-STATES(MELEE)=Q2FM:E:10:NORMAL:FACETARGET,<br>
-&nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp Q2FM:F:6:BRIGHT:CLOSE_ATTACK,<br>
-&nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp Q2FM:E:6:BRIGHT:CLOSE_ATTACK,<br>
-&nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp Q2FM:F:2:NORMAL:REFIRE_CHECK, #CHASE; // goes to chase states<br>
-<br>
-
-STATES(MISSILE)=Q2FM:E:10:NORMAL:FACETARGET,<br>
-&nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp Q2FM:F:6:BRIGHT:RANGE_ATTACK, // fire left attack<br>
-&nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp Q2FM:E:6:NORMAL:NOTHING,<br>
-&nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp Q2FM:F:6:BRIGHT:SPARE_ATTACK, // fire right attack<br>
-&nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp Q2FM:F:2:NORMAL:REFIRE_CHECK, #MISSILE:1; // loops back to frame 1 of missile_states. Refire check makes the monster check if the target has moved or died...<br>
-<br>
-
-STATES(PAIN)=Q2FM:G:3:NORMAL:NOTHING,<br>
-&nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp Q2FM:G:3:NORMAL:MAKEPAINSOUND,#CHASE; // plays QMPAIN <br>
-<br>
-
-STATES(DEATH)=Q2FM:H:5:NORMAL:NOTHING,<br>
-&nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp Q2FM:I:5:NORMAL:MAKEDEATHSOUND, // plays QMDIE1 or QMDIE2<br>
-&nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp Q2FM:J:5:NORMAL:MAKEDEAD, // monster is now dead and cannot react to anything<br>
-&nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp Q2FM:K:5:NORMAL:NOTHING,<br>
-&nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp Q2FM:L:5:NORMAL:NOTHING,<br>
-&nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp Q2FM:M:5:NORMAL:NOTHING,<br>
-&nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp Q2FM:N:-1:NORMAL:NOTHING;<br>
-<br>
-
-STATES(OVERKILL)=Q2FM:O:5:NORMAL:NOTHING,<br>
-&nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp Q2FM:P:5:NORMAL:MAKEOVERKILLSOUND, // plays slop sound<br>
-&nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp Q2FM:Q:5:NORMAL:MAKEDEAD,<br>
-&nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp Q2FM:R:5:NORMAL:NOTHING,<br>
-&nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp Q2FM:S:5:NORMAL:NOTHING,<br>
-&nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp Q2FM:T:5:NORMAL:NOTHING,<br>
-&nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp Q2FM:U:5:NORMAL:NOTHING,<br>
-&nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp Q2FM:V:5:NORMAL:NOTHING,<br>
-&nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp Q2FM:W:-1:NORMAL:NOTHING;<br>
-<br>
-
-STATES(RESPAWN)=Q2FM:N:5:NORMAL:NOTHING,<br>
-&nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp Q2FM:M:5:NORMAL:NOTHING,<br>
-&nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp Q2FM:L:5:NORMAL:NOTHING,<br>
-&nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp Q2FM:K:5:NORMAL:NOTHING,<br>
-&nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp Q2FM:J:5:NORMAL:NOTHING,<br>
-&nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp Q2FM:I:5:NORMAL:NOTHING,<br>
-&nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp Q2FM:H:5:NORMAL:NOTHING,#CHASE;
-<p>
-</font>
-</td></tr>
-</table>
-<p>
+    STATES(RESPAWN)=Q2FM:N:5:NORMAL:NOTHING,
+                    Q2FM:M:5:NORMAL:NOTHING,
+                    Q2FM:L:5:NORMAL:NOTHING,
+                    Q2FM:K:5:NORMAL:NOTHING,
+                    Q2FM:J:5:NORMAL:NOTHING,
+                    Q2FM:I:5:NORMAL:NOTHING,
+                    Q2FM:H:5:NORMAL:NOTHING,#CHASE;
 
 Now, the frames work as such:
 
-<p>
-
-[state]=[4 letter sprite name]:[frame letter]:[duration of the frame]:[light level NORMAL or BRIGHT]:[action];
-
-<p>
+`[state]=[4 letter sprite name]:[frame letter]:[duration of the frame]:[light level NORMAL or BRIGHT]:[action];`
 
 Remember to close the lines with a semi-colon ";". Commas indicate to
 continue the loop.
 
-<p>
-
-The #CHASE statement 'forces' the creature to go back to it's chasing
+The #CHASE statement 'forces' the creature to go back to its chasing
 states after certain actions take place.  You can also use #DEATH,
 #PAIN, #MISSILE and #IDLE. 
 
-<p>
-
-Because our friendly monster has a closecombat attack, we've included
+Because our friendly monster has a close combat attack, we've included
 MELEE_STATES, and the action pointer CLOSE_COMBAT. 
 
-<p>
-Click <A HREF="things.htm#actions">here</A> for a comprehensive
+Check the "DDF Attacks" section in the sidebar for a comprehensive
 description of all possible actions that can be used with a creature. 
-<p>
 
 At this point, you've done almost everything necessary to get your
-creature working. We have the our sounds and graphics in the wad, the
+creature working. We have our sounds and graphics in the wad, the
 sounds have been defined, attacks coded, and the creature is coded.
 All we have to do now is get the monster to appear in the game.
 
-<br.<br>
-
 There are 2 basic ways of doing this. The easiest way is to simply
 comment out an existing monster (e.g the chaingunner) and then give
-your monster the same mapnumber as the chaingunner. This means that
-your monster will automatically appear whenever the chaingunner
+your monster the same map number as the chaingunner. This means that
+your monster will automatically appear whenever the chain gunner
 previously appeared in a map. <P> If you choose this method, be very
-careful not to duplicate mapnumbers - otherwise you'll run into all
-kinds of problems - as EDGE won't be able to work out which creature
+careful not to duplicate map numbers - otherwise you'll run into all
+kinds of problems - as EDGE-Classic won't be able to work out which creature
 to use.
-<P>
+
 The second method is to fool around with your map editor. Most good
 map editors have a means of adding new or custom items - so read the
 documentation that came with the map editor for more info. The
 advantage of this method is that you can keep all the old doom
 monsters, while introducing new monsters to make things more
 challenging!
-<P>
+
 But before you charge off to kill your new creature, you'll have to
 use Wintex or DeuSF to append all sprites to your WAD file with the
-sounds and sprites, then run EDGE as such:
+sounds and sprites, then run EDGE-Classic as such:
 
-<p>
-
-edge -file [wadname].wad
-
-<p>
+`edge-classic.exe -file [wadname].wad`
 
 That's it!
-
-<p>
 
 A neat way of using new creatures is to make copies of the DDF files
 and place the ones that you are editing in a new directory. That way,
 you can  refer to the original DDF files as necessary, and use your
 custom DDF files to play with your new creature in the game.
 
-<p>
-
 If you do this, you'll need to run it as such:
 
-<p>
-
-edge -ddf [directory where you store your DDF files] -file [wadname].wad
-
-<p>
-Now that you've read this far, you should be getting good at all this
-ddf stuff.  However, if there is a particular subject that you think
-is worthy of a DDF tutorial, then send me an email and I'll see what I
-can do.
-
-<!-- br br
-Finally, I'm sure you'll all be familar with TV cooking programs.
-Well, you know how they always say "here's one I prepared earlier"?
-and grab a fresh baked cake out of the oven?
-Well, I've done exactly this (well kinda) So if you wanna be lazy,
-haul ass to the demo section, grab q2f.zip and give it a play (I'm
-sure you can work out what q2f.zip is and what it does).
--->
-
-<br>
-
-<!--begin footer-->
-<P>
-back to <A HREF="#top">top</A>
-<P>
-DDF docs written by Andy Baker and Ziggy Gnarly, with updates by Andrew Apted, Andy Brewood and Luke Brennan.<BR>
-Site design by Fanatic (with graphics and modifications by Ziggy Gnarly). Problems with the docs, errors and comments should be directed to the EDGE team.<P>
-&copy; EDGE Team 1998 - 2021.
-</body>
-</html>
+`edge-classic.exe -ddf [directory where you store your DDF files] -file [wadname].wad`
