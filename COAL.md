@@ -1,4 +1,4 @@
-<br>COAL is a scripting language which EDGE uses it to define custom HUD modules.
+COAL is a scripting language which EDGE uses it to define custom HUD modules.
 The standard COAL scripts for drawing the DOOM HUD are loaded from COALHUDS lump within edge_defs.wad
 The API that COAL itself is contained in is loaded from the COALAPI lump, which is a good reference to look at while developing your HUD. Take note that the API is hard-coded to EDGE-Classic.
 A wad may contain a lump called "COALHUDS" which is automatically loaded and will replace any definitions (functions etc) in earlier scripts.
