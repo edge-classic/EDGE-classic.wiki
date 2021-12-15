@@ -11,7 +11,7 @@ specify those with the `-file` parameter, like so:
 
 `edge-classic.exe -iwad /path/to/game/iwad -file /path/to/pwad`
 
-## Currently Supported Games
+## Status of Currently Supported Games
 * Full Support (Can be completed, all gameplay features present, minor or no bugs):
   * Doom 1/The Ultimate Doom/Freedoom Phase 1
   * Doom 2/Freedoom Phase 2
