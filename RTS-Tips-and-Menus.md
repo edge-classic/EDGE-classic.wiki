@@ -3,15 +3,13 @@ player.  The tip system is quite powerful, you can define
 how long to show the tip, as well as the color/position/size
 of the message.  Multiple tips can be active at the same
 time on different "slots".
-<p>
+
 You can also show custom menus to the player, and act upon
 their choices.  This allows RPG elements like dialogs with
 NPCs, or vending machines, etc.
-</p>
 
-<p></p>
-<h3><b><font size="+1">COMMANDS</font></b></h3>
-<br>
+## Commands
+
 <table style="text-align: left; width: 100%;" border="1" cellpadding="2" cellspacing="0">
 <tbody>
 <tr>
