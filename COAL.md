@@ -1,5 +1,5 @@
-COAL is a scripting language which EDGE uses it to define custom HUD modules.
-The standard COAL scripts for drawing the DOOM HUD are loaded from COALHUDS lump within edge_defs.wad
+COAL is a scripting language which EDGE-Classic uses it to define custom HUD modules.
+The standard COAL scripts for drawing the DOOM HUD are loaded from COALHUDS lump within edge-defs.wad
 The API that COAL itself is contained in is loaded from the COALAPI lump, which is a good reference to look at while developing your HUD. Take note that the API is hard-coded to EDGE-Classic.
 A wad may contain a lump called "COALHUDS" which is automatically loaded and will replace any definitions (functions etc) in earlier scripts.
 
@@ -11,7 +11,7 @@ In order to customize the default HUDs, your COAL code needs to redefine one of 
 <br><b>doom_status_bar() :</b> replace this function if you only want to customize the full status bar (including the one shown in the automap screen). The size has to be the same (width 320, height 32).
 <br><b>overlay_status_bar() :</b> write your own version of this function if you only want to change the overlay status bar.
 <br><b>doom_automap() :</b> this function draws the automap screen (including the status bar at the bottom). Replacing it means you can show other information here instead of (or in addition to) the automap.
-<br><b>draw_all() :</b> this is the function which EDGE calls to draw everything. The normal version (in EDGE.WAD) will call the above functions depending on the user's current HUD and whether the automap is active or not. Replacing this function gives you total control: you could provide more hud configurations (or less) than the usual three, ignore the automap mode completely if you wanted, or even draw the view from multiple players.
+<br><b>draw_all() :</b> this is the function which EDGE-Classic calls to draw everything. The normal version (in edge-defs.wad) will call the above functions depending on the user's current HUD and whether the automap is active or not. Replacing this function gives you total control: you could provide more hud configurations (or less) than the usual three, ignore the automap mode completely if you wanted, or even draw the view from multiple players.
 
 ## HUD Module
 <p><b><u>General Queries</u></b><br>
@@ -49,7 +49,7 @@ For a HUD which never changes, simply ignore this value.
 <p><b><u>* Drawing Stuff</u></b>
 
 <p><b>hud.coord_sys(w, h)</b>
-<br>In the original DOOM, the screen size was always 320x200, and by default all of the drawing functions here use screen coordinates as if that were the case (even when EDGE is running in different modes likes 640x480 or 1024x768). This function allows you to set a different "virtual" resolution, for example 640x400, and then all coordinates will be for this new system, plus the size of images and text characters will be affected as well.
+<br>In the original DOOM, the screen size was always 320x200, and by default all of the drawing functions here use screen coordinates as if that were the case (even when EDGE-Classic is running in different modes likes 640x480 or 1024x768). This function allows you to set a different "virtual" resolution, for example 640x400, and then all coordinates will be for this new system, plus the size of images and text characters will be affected as well.
 
 <p><b>hud.text_font(name)</b>
 <br>Sets the current text font, where the 'name' parameter refers to an entry in FONTS.DDF. The default font is "DOOM" and is reset after each frame.
