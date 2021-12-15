@@ -1,5 +1,3 @@
-Welcome to the EDGE-classic wiki (under construction)!
-
 ## Running EDGE-Classic
 
 Assuming that you don't have a graphical launcher (such as [Doom P.A.L](http://firstgen.no-ip.com/doompal/about.htm), by our very own Lobo), the most basic invocation of EDGE-Classic from the command line is:
