@@ -1,4 +1,4 @@
-These commands are used to define which levels a script can be triggered on, and under what conditions they can be triggered.
+These commands are used to define which levels a script can be triggered on, and the range or scope in which they can be triggered.
 
 ## Commands
 <br>
