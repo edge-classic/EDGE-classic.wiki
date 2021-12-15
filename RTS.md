@@ -9,6 +9,8 @@ or a complex event where an entire structure is destroyed,
 monsters are spawned, sounds are played, and light levels are
 changed dramatically.
 
+You can explore and build RTS scripts interactively with [RTS-Online](http://firstgen.no-ip.info/rts_online/index.htm) to better get a feel for how they work.
+
 ## Conventions
 Most RTS commands take one or more parameters.  Some parameters
 must be given, and the remaining parameters are optional (may be
