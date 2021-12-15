@@ -1,17 +1,4 @@
-
-<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
-<html><head>
-<meta content="text/html;charset=ISO-8859-1" http-equiv="Content-Type"><title>EDGE Classic - RTS</title>
-
-<script language="JavaScript">
-window.defaultStatus = "UnOfficial DDF page.";
-</script>
-<link rel="stylesheet" type="text/css" href="../ddfstylesheet.css"></head>
-<body>
-<font face="Verdana, Tahoma" size="2">
-<!--end of header-->&nbsp;<a name="top"><b>RTS
-- TIPS AND MENUS</b></a></font><br>
-<br>RTS can be very useful for displaying messages to the
+RTS can be very useful for displaying messages to the
 player.  The tip system is quite powerful, you can define
 how long to show the tip, as well as the color/position/size
 of the message.  Multiple tips can be active at the same
