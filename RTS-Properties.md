@@ -250,11 +250,10 @@ when he reaches this path-node. Useful for making a thing
 ### Common Linetypes used to Activate Scripts
 
 The following are some common line-types which
-can be used to enable the script.&nbsp;There are additional
-line-types
-(e.g. ones which can DISABLE scripts).
-See DDFLINE for the full list.</p>
-<br>
+can be used to enable the script. There are additional
+line-types (e.g. ones which can DISABLE scripts).
+See DDFLINE for the full list.
+
 <table style="text-align: left; width: 30%;" border="1" cellpadding="2" cellspacing="0">
 <tbody>
 <tr>
@@ -301,25 +300,49 @@ See DDFLINE for the full list.</p>
 </tr>
 </tbody>
 </table>
-<br>
-<h3><b><font><b><font size="+1">EXAMPLES</font></b></font></b></h3>
-<br>
-This radius trigger script will fire off everytime we
+
+## Examples
+
+This radius trigger script will fire off every time we
 stand on the green-armor pedestal (in DOOM's E1M1)
 and press the USE button.
 It waits 4 seconds before "reactivating".
-<br>
-<br>
-<table style="text-align: left; width: 30%;" border="1" cellpadding="2" cellspacing="0">
-<tbody>
-<tr>
-<td>
-<pre class="rts">START_MAP e1m1<br> <br>  RECT_TRIGGER -256 -3264 -192 -3200<br>    TAGGED_USE<br>    TAGGED_REPEATABLE 0 4<br><br>    TIP "Nothing of interest."<br><br>  END_RADIUS_TRIGGER<br><br>END_MAP</pre>
-</td>
-</tr>
-</tbody>
-</table>
-<br><br>This script will only appear and run if we are playing a single player game on skill 1. <br><br><table style="text-align: left; width: 30%;" border="1" cellpadding="2" cellspacing="0"><tbody><tr><td><pre class="rts">RADIUS_TRIGGER 0 0 -1<br>  WHEN_APPEAR 1:sp<br><br>  TIP "You're using a low skill setting!"<br>END_RADIUS_TRIGGER</pre></td></tr></tbody></table><br><br>This script shows how to use TAGGED_PATH<br><br><table style="text-align: left; width: 30%;" border="1" cellpadding="2" cellspacing="0"><tbody><tr><td><pre class="rts">START_MAP map01<br><br>  RADIUS_TRIGGER 0 0 10<br>    NAME walk_1<br>    TAGGED_PATH walk_2<br><br>    TAGGED_IMMEDIATE<br>    SPAWN_THING imp<br>  END_RADIUS_TRIGGER<br><br>  RADIUS_TRIGGER 150 200 10<br>    NAME walk_2<br>    TAGGED_PATH walk_3<br>  END_RADIUS_TRIGGER<br><br>  RADIUS_TRIGGER 300 0 10<br>    NAME walk_3<br>    TAGGED_PATH walk_1<br>  END_RADIUS_TRIGGER<br><br>END_MAP</pre></td></tr></tbody></table><br>
+
+    START_MAP e1m1
+        RECT_TRIGGER -256 -3264 -192 -3200
+            TAGGED_USE
+            TAGGED_REPEATABLE 0 4
+            TIP "Nothing of interest."
+        END_RADIUS_TRIGGER
+    END_MAP
+
+This script will only appear and run if we are playing a single player game on skill 1.
+
+    RADIUS_TRIGGER 0 0 -1
+        WHEN_APPEAR 1:sp
+        TIP "You're using a low skill setting!"
+    END_RADIUS_TRIGGER
+
+This script shows how to use TAGGED_PATH
+
+    START_MAP map01
+        RADIUS_TRIGGER 0 0 10
+            NAME walk_1
+            TAGGED_PATH walk_2
+            TAGGED_IMMEDIATE
+            SPAWN_THING imp
+        END_RADIUS_TRIGGER
+
+        RADIUS_TRIGGER 150 200 10
+            NAME walk_2
+            TAGGED_PATH walk_3
+        END_RADIUS_TRIGGER
+
+        RADIUS_TRIGGER 300 0 10
+            NAME walk_3
+            TAGGED_PATH walk_1
+        END_RADIUS_TRIGGER
+    END_MAP
 
 \
 \
