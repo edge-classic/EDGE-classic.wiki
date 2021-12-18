@@ -384,7 +384,7 @@ Returns a random number between 0 and 10.
 
 <p><b>strings.find(s,TextToFind)</b>
 <br>
-Argument "s" is the string to be searched, argument "TextToFind" is what we're lokking for. Will find a sub-string at ANY position. Returns position it was found at or -1 if not found.
+Argument "s" is the string to be searched, argument "TextToFind" is what we're looking for. Will find a sub-string at ANY position. Returns position it was found at or -1 if not found.
 
 </body>
 </html>
