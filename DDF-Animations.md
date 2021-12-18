@@ -69,7 +69,7 @@ The commands used for animation entries are as follows:
 <td>[string]</td>
 
 <td>Use it to specify the full animation sequence. Names cannot be used twice.  
-For example: SEQUENCE = TEX1, TEX2, TEX3, TEX5, TEX8\.  
+For example: SEQUENCE = TEX1, TEX2, TEX3, TEX5, TEX8;  
 If the animation if a GRAPHIC type, then you **MUST** use SEQUENCE.</td>
 
 </tr>
