@@ -35,7 +35,7 @@ source,
 which could be another script, a linedef on the map, or
 even a custom DDF thing or weapon using the RTS_ENABLE_TAG()
 action.&nbsp;</p>
-<p>Please see blow for some common line-types used to
+<p>Please see below for some common line-types used to
 activate scripts.</p>
 </td>
 </tr>
