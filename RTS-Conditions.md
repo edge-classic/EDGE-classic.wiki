@@ -34,7 +34,7 @@ values should be greatest to lowest as you read down your script.
 <td><span class="rts">ON_HEIGHT</span></td>
 <td>&lt;lowZ&gt; &lt;highZ&gt; [sector]
 </td>
-<td>Use this to activate a line trigger when a sectors floor or ceiling
+<td>Use this to activate a radius trigger when a sectors floor or ceiling
 is within the specified height.
 </td>
 <td></td>
