@@ -42,7 +42,7 @@ is within the specified height.
 <tr>
 <td><span class="rts">ON_CONDITION</span></td>
 <td>&lt;condition&gt;</td>
-<td>Use this to activate a line trigger only when a specified
+<td>Use this to activate a radius trigger only when a specified
 condition has been met. It works in a similar manner to
 ON_DEATH and ON_HEIGHT.
 </td>
