@@ -2,7 +2,7 @@
 ## Various EDGE mods by various authors
 
 
-_**Some are only for EDGE-Classic. Others I have slightly modified to get them working.**_
+_**Some I have slightly modified to get them working.**_
 
 <u>Total Conversions / Mapsets included:</u>
 
