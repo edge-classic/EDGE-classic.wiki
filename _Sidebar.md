@@ -1,5 +1,7 @@
 <a href="https://github.com/dashodanger/EDGE-classic/wiki">Home</a>
 
+<a href="https://github.com/dashodanger/EDGE-classic/wiki/EDGE-Mods-downloads">EDGE-Classic Mod Downloads</a>
+
 <a href="https://github.com/dashodanger/EDGE-classic/wiki/COAL">COAL</a>
 
 <details>
