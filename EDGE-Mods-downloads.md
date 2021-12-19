@@ -1,5 +1,5 @@
 
-## Various EDGE mods by various authors
+## **Various EDGE mods by various authors**
 
 
 _**Some I have slightly modified to get them working.**_
@@ -24,7 +24,7 @@ _**Some I have slightly modified to get them working.**_
 
 
 
-#### <u>Add-ons:</u>
+<u>Add-ons:</u>
 
 *   [Doom 64-ified](https://www.mediafire.com/file/n7zpesavsz709za/d64ified_EDGE.zip/file): Replaces Textures, sprites, sound effects, music and graphics to create the atmosphere of Doom 64.
   
