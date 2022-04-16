@@ -2653,6 +2653,17 @@ Benefits are used by the INITIAL_BENEFIT and PICKUP_BENEFIT commands in things.d
 
 </tr>
 
+<tr>
+<td>Inventory</td>
+<td>Specifies inventory. The player receives the inventory item (value in brackets is how much), up to the current limit for that type.</td>
+</tr>
+
+<tr>
+<td>InventoryLimit</td>
+<td>Specifies the limit for inventory. The player's current limit for the inventory type is increased up to the value in brackets (or unchanged if it was already that high).</td>
+</tr>
+
+
 </tbody>
 
 </table>
@@ -3174,7 +3185,43 @@ Health and Armour:
 
 </table>
 
+**Inventory:**
+
+<table border="1" cellspacing="0" cellpadding="2">
+
+<tbody>
+
+<tr><th>INVENTORY TYPE</th><th>INVENTORY LIMIT TYPE</th></tr>
+<tr><td>INVENTORY01</td> <td>INVENTORY01.LIMIT</td></tr>
+<tr><td>INVENTORY02</td>  <td>INVENTORY02.LIMIT</td></tr>
+<tr><td>INVENTORY03</td> <td>INVENTORY03.LIMIT</td></tr>
+<tr><td>INVENTORY04</td>   <td>INVENTORY04.LIMIT</td></tr>
+<tr><td>INVENTORY05</td>   <td>INVENTORY05.LIMIT</td></tr>
+<tr><td>INVENTORY06</td>   <td>INVENTORY06.LIMIT</td></tr>
+<tr><td>INVENTORY07</td>   <td>INVENTORY07.LIMIT</td></tr>
+<tr><td>INVENTORY08</td>   <td>INVENTORY08.LIMIT</td></tr>
+<tr><td>INVENTORY09</td>   <td>INVENTORY09.LIMIT</td></tr>
+<tr><td>INVENTORY10</td>   <td>INVENTORY10.LIMIT</td></tr>
+<tr><td>INVENTORY11</td>   <td>INVENTORY11.LIMIT</td></tr>
+<tr><td>INVENTORY12</td>   <td>INVENTORY12.LIMIT</td></tr>
+<tr><td>INVENTORY13</td>   <td>INVENTORY13.LIMIT</td></tr>
+<tr><td>INVENTORY14</td>   <td>INVENTORY14.LIMIT</td></tr>
+<tr><td>INVENTORY15</td>   <td>INVENTORY15.LIMIT</td></tr>
+<tr><td>INVENTORY16</td>   <td>INVENTORY16.LIMIT</td></tr>
+<tr><td>INVENTORY17</td>   <td>INVENTORY17.LIMIT</td></tr>
+<tr><td>INVENTORY18</td>   <td>INVENTORY18.LIMIT</td></tr>
+<tr><td>INVENTORY19</td>   <td>INVENTORY19.LIMIT</td></tr>
+<tr><td>INVENTORY20</td>   <td>INVENTORY20.LIMIT</td></tr>
+<tr><td>INVENTORY21</td>   <td>INVENTORY21.LIMIT</td></tr>
+<tr><td>INVENTORY22</td>   <td>INVENTORY22.LIMIT</td></tr>
+<tr><td>INVENTORY23</td>   <td>INVENTORY23.LIMIT</td></tr>
+<tr><td>INVENTORY24</td>   <td>INVENTORY24.LIMIT</td></tr>
+<tr><td>INVENTORY25</td>   <td>INVENTORY25.LIMIT</td></tr>
+
+</tbody>
+</table>
+
 \
 \
 \
-_DDF docs written by Andy Baker and Ziggy Gnarly, with updates by Andrew Apted, Andy Brewood and Luke Brennan. © EDGE Team, et al. 1998 - 2021._
+_DDF docs written by Andy Baker and Ziggy Gnarly, with updates by Andrew Apted, Andy Brewood and Luke Brennan. © EDGE Team, et al. 1998 - 2022._
