@@ -43,13 +43,15 @@ The commands used for game entries are as follows:
 </tr>
 
 <tr>
+<td>DESCRIPTION</td>
+<td>[lang]</td>
+<td>The text name displayed on the "Choose Episode" screen. If unspecified it will just use the Game entry name itself.</td>
+</tr>
 
+<tr>
 <td>DONE_SOUND</td>
-
 <td>[sound]</td>
-
 <td>Sound played during the intermission screen when the scoring finishes.</td>
-
 </tr>
 
 <tr>
