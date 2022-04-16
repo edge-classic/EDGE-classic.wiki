@@ -43,7 +43,7 @@ The load order of the included WADs is D3tex.wad, AEM.wad, and AEM_Mapset.wad.
 
 <u>Add-ons:</u>
 
-* [Duke it out in DOOM](http://www.mediafire.com/file/83sefztzxzaes57/DukeOut_v25.ZIP/file)
+* [Duke it out in DOOM](https://www.moddb.com/mods/duke-it-out-in-doom/)
 
 ![dukeitoutindoom](https://user-images.githubusercontent.com/58537100/146609673-f768fde6-9df2-42e1-87b4-01eb020e0131.jpg)
 
