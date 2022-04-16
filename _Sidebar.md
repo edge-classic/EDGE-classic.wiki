@@ -10,6 +10,7 @@
 &nbsp;&nbsp;&nbsp;&nbsp;<a href="https://github.com/dashodanger/EDGE-classic/wiki/DDF-Animations">Animations</a><br />
 &nbsp;&nbsp;&nbsp;&nbsp;<a href="https://github.com/dashodanger/EDGE-classic/wiki/DDF-Attacks">Attacks</a><br />
 &nbsp;&nbsp;&nbsp;&nbsp;<a href="https://github.com/dashodanger/EDGE-classic/wiki/DDF-Colormaps">Colormaps</a><br />
+&nbsp;&nbsp;&nbsp;&nbsp;<a href="https://github.com/dashodanger/EDGE-classic/wiki/DDF-Flats">Flats</a><br />
 &nbsp;&nbsp;&nbsp;&nbsp;<a href="https://github.com/dashodanger/EDGE-classic/wiki/DDF-Fonts">Fonts</a><br />
 &nbsp;&nbsp;&nbsp;&nbsp;<a href="https://github.com/dashodanger/EDGE-classic/wiki/DDF-Games">Games</a><br />
 &nbsp;&nbsp;&nbsp;&nbsp;<a href="https://github.com/dashodanger/EDGE-classic/wiki/DDF-Images">Images</a><br />
