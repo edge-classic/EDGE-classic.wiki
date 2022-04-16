@@ -52,7 +52,7 @@ Where each command is as follows:
 
 <td>[TYPE]</td>
 
-<td>This can be either MIDI, MUS, MP3 or OGG and should refer to the type of music source that is being used.</td>
+<td>This can be MIDI, MUS, MP3, OGG, XMP, GME or SID and should refer to the type of music source that is being used.</td>
 
 </tr>
 
