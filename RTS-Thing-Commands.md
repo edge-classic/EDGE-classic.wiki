@@ -1,4 +1,4 @@
-Radius Trigger Sscripts can be used to interact with players or
+Radius Trigger Scripts can be used to interact with players or
 monsters, by making them enter certain states,
 giving benefits to players, and damaging monsters or players.
 Monsters and items can also be dynamically spawned, which
@@ -103,7 +103,7 @@ NOTE: the &lt;limit&gt; can not exceed 200 (rules of normal DOOM).
 <td>Use this to give the player ammo, weapons, powerups etc.
 </td>
 <td>&lt;benefit&gt; is the type of benefit to give the player (ammo
-names, armour types, keys, weapons and powerups).
+names, armour types, inventory items, keys, weapons and powerups).
 <p>
 Some examples:
 </p><ul><li>BULLETS
@@ -111,16 +111,18 @@ Some examples:
   </li><li>KEY_BLUECARD
   </li><li>CHAINGUN
   </li><li>POWERUP_PARTINVIS
+</li><li>INVENTORY01
 </li></ul>
 <p>
 [amount] is how much of the benefit is given, and is only
-required in the case of ammo types, armour and powerups. Note
+required in the case of ammo types, armour, inventory and powerups. Note
 that the amount must be enclosed in ().
 </p><p>
 Some examples:
 </p><ul><li>ROCKETS(10)
   </li><li>BLUE_ARMOUR(40)
   </li><li>POWERUP_JETPACK(30)
+</li><li>INVENTORY03(5)
 </li></ul>
 <p>
 Note: for powerups, if you don't specify an [amount] the
@@ -131,12 +133,12 @@ powerup will last the entire level.
 <td>LOSE_BENEFIT</td>
 <td>&lt;benefit&gt; [amount]
 </td>
-<td>Use this to take away ammo, weapons, powerups etc. from the player.</td>
+<td>Use this to take away ammo, inventory items, weapons, powerups etc. from the player.</td>
 <td>&lt;benefit&gt; is the type of benefit to take from player (ammo
-names, armour types, keys, and weapons).
+names, armour types, inventory items, keys, and weapons).
 <p>
 [amount] is how much of the benefit to be taken, and is only
-required in the case of ammo types, armour and powerups.
+required in the case of ammo types, armour, inventory items and powerups.
 The amount must be enclosed in ().
 </p></td>
 </tr><tr><td>SPAWN_THING</td><td>&lt;thing id&gt; &lt;X&gt; &lt;Y&gt; &lt;Angle&gt; &lt;Z&gt; &lt;mlook&gt;</td><td>This command spawns a new monster or item on the map.
@@ -197,6 +199,15 @@ enter states that make him talk, give advice, or a hint. You
 could also do events like make a weapons house, and a merchant
 inside that talks to you, or sells weapons and ammo.
 </p></td></tr>
+
+<tr><td>TELEPORT_TO_START</td><td>no arguments</td>
+<td>Simply teleport the player back to player 1 start</td>
+<td>--</td>
+</tr>
+<tr><td>SWITCH_WEAPON</td><td>&lt;weapon&gt;</td>
+<td>Use this to force toggle a weapon change for the player</td>
+<td>&lt;weapon&gt; is the weapon to change to</td>
+</tr>
 </tbody>
 </table>
 
