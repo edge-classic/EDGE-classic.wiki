@@ -54,6 +54,8 @@ ON_DEATH and ON_HEIGHT.
   </li><li>KEY_BLUECARD <i> -- and the other keys</i>
   </li><li>CHAINGUN <i>-- and other weapons</i>
   </li><li>POWERUP_PARTINVIS(num) <i>-- and other powerups</i>
+</li>
+<li>INVENTORY01(num) <i>-- and other inventory items</i>
 </li></ul>
 or it is something the player is doing:
 <ul><li>WALKING
@@ -65,7 +67,7 @@ or it is something the player is doing:
   </li><li>USING
 </li></ul>
 <p>
-For health, ammo, armor and powerup conditions, the value (in
+For health, ammo, armor, inventory and powerup conditions, the value (in
 brackets) is optional.  When present it is the <b>minimum</b> needed to
 activate the trigger.
 For example: <code>HEALTH(50)</code> requires health 50 or
