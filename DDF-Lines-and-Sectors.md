@@ -67,11 +67,14 @@ In both DDFLINE and DDFSECT, each entry consists of a unique mapnumber, enclosed
 <td>[boolean]</td>
 
 <td>Triggers this line automatically at level start. This line must be pushable.</td>
-
 </tr>
 
 <tr>
+<td>L</td><td>BROKEN_TEXTURE</td><td>[string]</td><td>
+When combined with GLASS=TRUE, will replace the mid-texture with this one instead of just removing it i.e. for shooting out a vent and replacing it with a broken vent. See GLASS command below.</td>
+</tr>
 
+<tr>
 <td>L,S</td>
 
 <td>CEILING.CRUSH_DAMAGE</td>
@@ -391,11 +394,13 @@ In both DDFLINE and DDFSECT, each entry consists of a unique mapnumber, enclosed
 <td>[float]</td>
 
 <td>Specifies the amount of drag there is in this sector, when a player is moving without being in contact with the ground. 1 is normal</td>
-
 </tr>
 
 <tr>
+<td>L</td><td>EFFECT_OBJECT</td><td>[thing]</td><td>where [thing] is an entry in THINGS.DDF. When the line is activated the [thing] will be spawned at either the impact point (in the case of a SHOOT type line) or the center of the line (for other types).<br>Useful for making a switch or door which sparks when used, or a wall that bleeds when shot for example.</td>
+</tr>
 
+<tr>
 <td>L,S</td>
 
 <td>EXIT</td>
@@ -667,11 +672,19 @@ In both DDFLINE and DDFSECT, each entry consists of a unique mapnumber, enclosed
 <td>[float]</td>
 
 <td>Specifies the amount of friction there is to moving through this sector. 1 is normal. Less than this and you slide like crazy, more than this and you get bogged.</td>
+</tr>
 
+<tr><td>L</td><td>GLASS</td><td>[boolean]</td><td>
+Causes this line type to (a)be blocking and (b)will apply the LINE_EFFECT= specials BLOCK_SHOTS and BLOCK_SIGHT if specified.
+<br>Once the line is activated(normally via SHOOT) then 
+<br>(1) line will be set to unblocking, 
+<br>(2)BLOCK_SHOTS and BLOCK_SIGHT will be removed, 
+<br>(3) the mid-texture will be removed. 
+<br>If combined with EFFECT_OBJECT then you can spawn shards of broken glass when the line "breaks" for example. NOTE: GLASS=TRUE should be used with COUNT=1
+</td>
 </tr>
 
 <tr>
-
 <td>S</td>
 
 <td>GRAVITY</td>
@@ -786,7 +799,7 @@ In both DDFLINE and DDFSECT, each entry consists of a unique mapnumber, enclosed
 
 <td>[special]</td>
 
-<td>Specifies the type of line to line effect to use. Primarily for Boom compatability. Options are TRANSLUCENT, VECTOR_SCROLL, OFFSET_SCROLL, SCALE_TEX, SKEW_TEX, LIGHT_WALL, UNBLOCK_THINGS, BLOCK_SHOTS and BLOCK_SIGHT. A comma seperated list can be used to specify multiple effects.  
+<td>Specifies the type of line to line effect to use. Primarily for Boom compatability. Options are TRANSLUCENT, VECTOR_SCROLL, OFFSET_SCROLL, SCALE_TEX, SKEW_TEX, SKY_TRANSFER, LIGHT_WALL, UNBLOCK_THINGS, BLOCK_SHOTS and BLOCK_SIGHT. A comma seperated list can be used to specify multiple effects.  
 Note that for these to work, you need to set AUTO=TRUE</td>
 
 </tr>
@@ -860,11 +873,15 @@ Note that for these to work, you need to set AUTO=TRUE</td>
 <td>[special]</td>
 
 <td>Used to provide a link between linedefs and radius trigger scipt effects. Values are 'ENABLE_TAGGED' or 'DISABLE_TAGGED'. When a such linedef with a tag of 17, is activated (via shoot, push or walk), all radius triggers with the tag number of 17 would either be enabled or disabled as appropriate.</td>
-
 </tr>
 
-<tr>
+<tr><td>S</td><td>REVERB_TYPE</td><td>[special]</td><td>values are either "REVERB" or "ECHO". This is the kind of sound distortion heard while in this sector if the REVERB_SFX sector special is set.</td></tr>
 
+<tr><td>S</td><td>REVERB_RATIO</td><td>[integer]</td><td>A number from 0 to 100. This is the strength of the reverberation, in terms of percentage of the sound's original volume.</td></tr>
+
+<tr><td>S</td><td>REVERB_DELAY</td><td>[integer]</td><td>The length of time, in milliseconds, before the reflected sounds are heard (think of this like an echo, a larger area has more of a "delay" until you hear yourself).</td></tr>
+
+<tr>
 <td>L</td>
 
 <td>SCROLL_PARTS</td>
@@ -930,18 +947,6 @@ SCROLL_YSPEED = -3.0;
 <td>[boolean]</td>
 
 <td>This sector is counted as part of the level's secret percentage.</td>
-
-</tr>
-
-<tr>
-
-<td>L</td>
-
-<td>SECSPECIAL</td>
-
-<td>[float]</td>
-
-<td>Refers to a sector special in sectors.ddf.- Depricated, does nothing.</td>
 
 </tr>
 
@@ -1651,11 +1656,17 @@ The following can be used with the SPECIAL commmand in sectors.ddf
 <td>PUSH_CONSTANT</td>
 
 <td>The push is a constant amount. Good for conveyor belts. Without this flag the push is like a force and things with more MASS will move slower.</td>
-
 </tr>
 
-<tr>
+<tr><td>SUBMERGED_SFX</td><td>When a player is fully submerged in a sector with this special, sounds are muted and muffled to simulate being underwater.
+</td></tr>
 
+<tr><td>VACUUM_SFX</td><td>When a player is in a sector with this special, sounds are muted and muffled to simulate being in a vacuum environment.
+</td></tr>
+
+<tr><td>REVERB_SFX</td><td>When a player is in a sector with this special, sounds are distorted by the custom values we define with REVERB_TYPE, REVERB_DELAY, and REVERB_RATIO.
+
+<tr>
 <td>SWIM</td>
 
 <td>Activates swimming mode when a player is in a sector assigned this special. This allows up and down movement in the sector, plus forward motion in the mlook directon. Jump also works differently. For this to work well, the sector should have a lower GRAVITY than normal and have similar FRICTION and DRAG values. VISCOSITY could also be used.</td>
