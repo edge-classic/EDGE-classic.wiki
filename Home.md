@@ -20,7 +20,7 @@ specify those with the `-file` parameter, like so:
   * Harmony
 
 * Partial Support (Can be completed, some gameplay features that don't impact completion altered or not present yet, some bugs):
-  * Heretic (Inventory system not yet implemented; items which would normally be stored in inventory are immediately applied on pickup)
+  * Heretic (Inventory system implemented, but all item effects still need testing)
   * HacX version 2.0 (Must be loaded as a PWAD with HacX 1.2 as the IWAD; some ZDoom-specific features not present)
   * REKKR (Must be loaded as a PWAD for The Ultimate Doom/Freedoom Phase 1; seems to work fine but more testing is needed to see if there are issues)
 
