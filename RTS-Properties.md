@@ -40,6 +40,16 @@ activate scripts.</p>
 </td>
 </tr>
 <tr>
+<td><span class="rts">TAG INVENTORY</span></td>
+<td>&lt;Number&gt;</td>
+<td>This is a special version of the normal TAG used to link a script to an Inventory item. 
+It should be used in conjunction with the COAL <b>player.use_inventory()</b> function.
+</td>
+<td>&lt;Number&gt; is an integer number between 01 and 25.
+<p>Example: TAG INVENTORY02</p>
+</td>
+</tr>
+<tr>
 <td><span class="rts">NAME</span></td>
 <td>&lt;Name&gt;</td>
 <td>This associates a radius trigger script with a
