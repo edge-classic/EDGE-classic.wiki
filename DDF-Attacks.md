@@ -185,11 +185,18 @@ Example of use: In the attack you have DAMAGE.DEATH_STATE=BURNKILL and in your m
 <td>[float]</td>
 
 <td>When combined with the DAMAGE.VAL command this forces the attack damage to be calculated in the range from DAMAGE.VAL to DAMAGE.MAX. The value for DAMAGE.MAX should be more than the value for DAMAGE.VAL otherwise this won't work.</td>
-
 </tr>
 
 <tr>
+<td>DAMAGE.OBITUARY</td>
+<td>[lang]</td>
+<td>Message shown when the player is killed by this attack. The message can contain the following conversions:
+<br>%o  :  the player's name
+<br>%k  :  the monster or opponent which killed the player 
+<br>i.e. the language.ddf entry could be <b><i>OB_Chaingun  = "%o was torn apart by %k.";</i></b></td>
+</tr>
 
+<tr>
 <td>DAMAGE.OVERKILL_STATE  </td>
 
 <td>[STATE]</td>
