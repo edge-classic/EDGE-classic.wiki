@@ -99,17 +99,24 @@ The 'color' parameter can take two different forms. Firstly it may be a string w
 <p><b>hud.render_world(x, y, w, h)</b>
 <br>Renders the view for the player on the screen, in a rectangle with the given coordinates. The player's weapon is also drawn. The views of different players can be rendered by using the hud.set_render_who() function below.
 
-<p><b>hud.render_automap(x, y, w, h, [options])</b>
+<p><b>hud.render_automap(x, y, w, h)</b>
 <br>Renders the automap for the player on the screen, in a rectangle with the given coordinates. Note that no background is drawn, hence you can use this function to create an overlay automap (drawn over the top of the player's view). If you need a solid color behind it, use the hud.solid_box() function first.
-The 'options' parameter is optional, when present it is a table containing a set of variables which modify the way the automap is drawn. Variables which are not present in the table are not affected (stay the same as the user's normal automap). The following list shows all the possible variables:
-<br><b>Variable Description:</b>
-<br><b>zoom</b> Set a fixed zoom factor, where 1.0 shows the whole map, and larger values make the map bigger
-<br><b>grid</b> force the grid lines on/off
-<br><b>rotate</b> force map rotation on/off
-<br><b>follow</b> force follow-player mode on/off
-<br><b>things</b> draw all things
-<br><b>walls</b> draw all walls (like IDDT cheat)
-<br><b>allmap</b> draw walls like All-Map powerup
+
+<p><b>hud.automap_option(option, value)</b>
+<br> Turn ON or OFF automap options.
+<br>Example usage: 
+<br><b>&nbsp;&nbsp;hud.automap_option(hud.AM_FOLLOW, 1)</b> turn ON player follow
+<br><b>&nbsp;&nbsp;hud.automap_option(hud.AM_ROTATE, 0)</b> turn OFF automap rotatation
+<br>
+The following list shows all the possible options:
+<br><b>&nbsp;&nbsp;hud.AM_GRID</b> Force the grid lines on/off
+<br><b>&nbsp;&nbsp;hud.AM_ALLMAP</b> Draw walls like All-Map powerup
+<br><b>&nbsp;&nbsp;hud.AM_WALLS</b> Draw all walls (like IDDT cheat)
+<br><b>&nbsp;&nbsp;hud.AM_THINGS</b> Draw all things
+<br><b>&nbsp;&nbsp;hud.AM_FOLLOW</b> Force follow-player mode on/off
+<br><b>&nbsp;&nbsp;hud.AM_ROTATE</b> Force map rotation on/off
+<br><b>&nbsp;&nbsp;hud.AM_HIDELINES</b> Show no map lines whatsoever
+
 
 <p><b>hud.set_render_who(index)</b>
 <br>
@@ -303,6 +310,33 @@ Returns the floor flat of the current sector we are in.
 <br>
 Returns the tag of the current sector we are in.
 
+<p><b>player.play_footstep(flatname)</b>
+<br>
+Checks FLATS.DDF for corresponding 'flatname' and plays the sfx associated with this flat.
+
+
+<p><b><u>* Inventory stuff</u></b>
+<br>
+
+<p><b>player.inventory(type)</b>
+<br>
+Returns the amount of an inventory type the player is carrying. The 'type' parameter is a number in the range 1-25. 
+
+<p><b>player.inventorymax(type)</b>
+<br>
+Returns the maximum amount of an inventory type the player can carry. The 'type' parameter is the same as the player.inventory() function.
+
+<p><b>player.use_inventory(type)
+</b>
+<br>
+Use/spend an inventory item. The 'type' parameter is a number in the range 1-25. The amount of this item will be decreased by 1 and an RTS script tagged INVENTORY<type> will be called i.e. TAG INVENTORY01 in RTS.  
+
+<p><b>player.inventory_events()</b>
+<br>
+Handling for 'Inventory Previous', 'Inventory Use', and 'Inventory Next' key presses. Returns a vector (XYZ type value) where First value(X) is inventory_previous, second(Y) is inventory_use, third(Z) is inventory_next. Easiest way to read these values individually is via math.getx(), math.gety() and math.getz()
+
+
+
 <p><b><u>* Conditions</u></b>
 <br>
 
@@ -326,10 +360,6 @@ Returns true if player is jumping.
 <p><b>player.is_crouching()</b>
 <br>
 Returns true if player is crouching.
-
-<p><b>player.get_side_move()</b>
-<br>
-Returns true if player is strafing from side-to-side.
 
 <p><b>player.is_attacking()</b>
 <br>
