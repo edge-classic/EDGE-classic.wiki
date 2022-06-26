@@ -76,10 +76,10 @@ with TAGGED_REPEATABLE if you want to give armour in increments.
 <td>&lt;class&gt; is the strength of armor to give. Higher
 absorption results in less damage to the player.
 <br>Possible values are:
-<ul><li><code>ARMOUR_GREEN </code> - 33% absorption
-  </li><li><code>ARMOUR_BLUE  </code> - 50% absorption
-  </li><li><code>ARMOUR_YELLOW</code> - 75% absorption
-  </li><li><code>ARMOUR_RED   </code> - 90% absorption
+<ul><li><code>GREEN </code> - 33% absorption
+  </li><li><code>BLUE  </code> - 50% absorption
+  </li><li><code>YELLOW</code> - 75% absorption
+  </li><li><code>RED   </code> - 90% absorption
 </li></ul>
 <p>
 &lt;amount&gt; is how much armour is awarded.
