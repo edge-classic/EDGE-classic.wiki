@@ -56,9 +56,15 @@ How fast the end text should be written to the screen, in tics.</td></tr>
 How long to wait after writing all the text before proceeding, in
 tics.</td></tr>
 
+<tr><td>ENTERING_BACKGROUND</td><td>[lumpname]</td><td>
+Picture to draw which can be used to override the intermission background defined in games.ddf on a per level basis.</td></tr>
+
 <tr><td>EPISODE</td><td>[string]</td><td>
 Specifies which episode the map belongs to. e.g always HELL_ON_EARTH
 for Doom2.</td></tr>
+
+<tr><td>LEAVING_BACKGROUND</td><td>[lumpname]</td><td>
+Picture to draw which can be used to override the intermission background defined in games.ddf on a per level basis.</td></tr>
 
 <tr><td>LUMPNAME</td><td>[lumpname]</td><td>
 The lump to load the level from. (Can be different from E1M1 and MAP03
