@@ -75,26 +75,37 @@ The 'color' parameter can take two different forms. Firstly it may be a string w
 <p><b>hud.gradient_box(x, y, w, h, TL, BL, TR, BR)</b>
 <br>Similar to hud.solid_box(), but the colors for each corner are specified individually: 'TL' for top left, 'BL' for bottom left, 'TR' for top right and 'BR' for bottom right. The current alpha value will also be applied.
 
-<p><b>hud.draw_image(x, y, name)</b>
+<p><b>hud.draw_image(x, y, name, [NoOffset])</b>
 <br>Draws an image at the given coordinates, which specify the top/left corner of the image. The current alpha and scaling factors are applied as well.
+<br>If we specify the optional [NoOffset] argument as 1, then we will ignore any X or Y offsets the image may have, both doom style and any defined in images.ddf
 
-<p><b>hud.stretch_image(x, y, w, h, name)</b>
+<p><b>hud.stretch_image(x, y, w, h, name, [NoOffset])</b>
 <br>Similar to hud.draw_image(), but the image will be stretched or squashed so that it fits exactly into the given rectangle on the screen. The current alpha value is also applied.
+<br>If we specify the optional [NoOffset] argument as 1, then we will ignore any X or Y offsets the image may have, both doom style and any defined in images.ddf
 
 <p><b>hud.tile_image(x, y, w, h, name, [x_offset, y_offset])</b>
 <br>Draws an image (usually a texture or flat) on the screen, where the image is tiled (repeated) to fill up the given rectangle. The current alpha and scaling factors are also applied. The 'x_offset' and 'y_offset' parameters are optional, and can be used to offset the texture by a certain number of pixels.
 
-<p><b>hud.draw_text(x, y, str)</b>
-<br>Draws some text on the screen using the current text font, color, alpha and scaling values. Newlines ("\n") in the string can be used to draw multi-line text.
+<p><b>hud.scroll_image(x, y, name, [NoOffset])</b>
+<br>Draws an image at the given coordinates, which specify the top/left corner of the image. The current alpha and scaling factors are applied as well.
+<br>The parameter "sx" controls horizontal scrolling speed and direction(positive value scrolls Right, negative Left).
+<br>The parameter "sy" controls vertical scrolling speed and direction(positive value scrolls Up, negative Down).
+<br>If we specify the optional [NoOffset] argument as 1, then we will ignore any X or Y offsets the image may have, both doom style and any defined in images.ddf
 
-<p><b>hud.draw_number(x, y, len, num, alignRight)</b>
+<p><b>hud.draw_text(x, y, str, [size])</b>
+<br>Draws some text on the screen using the current text font, color, alpha and scaling values. Newlines ("\n") in the string can be used to draw multi-line text.
+<br>We can specify the optional [size] argument to set the font size in pixels i.e. 16
+
+<p><b>hud.draw_number(x, y, len, num, alignRight, [size])</b>
 <br>Draws a number (an integer) on the screen using the current text font, color, alpha and scaling. 
 <br>If we pass 1 for the alignRight argument, then the number is right-aligned, in other words the 'x' parameter specifies the right-most pixel. If we pass 0 then the "x" parameter specifies the leftmost pixel.
 <br>The 'len' parameter gives the maximum number of characters (including the minus sign if the number is negative).
+<br>We can specify the optional [size] argument to set the font size in pixels i.e. 16
 
 
-<p><b>hud.draw_num2(x, y, len, num)</b>
+<p><b>hud.draw_num2(x, y, len, num, [size])</b>
 <br>Draws a number (an integer) on the screen using the current text font, color, alpha and scaling. The number is right-aligned, in other words the 'x' parameter specified the right-most pixel, and the 'len' parameter gives the maximum number of characters (including the minus sign if the number is negative).
+<br>We can specify the optional [size] argument to set the font size in pixels i.e. 16
 
 <p><b>hud.render_world(x, y, w, h)</b>
 <br>Renders the view for the player on the screen, in a rectangle with the given coordinates. The player's weapon is also drawn. The views of different players can be rendered by using the hud.set_render_who() function below.
@@ -141,6 +152,30 @@ This function can be used to change some or all of the colors used when drawing 
 <br><b>hud.AM_ITEM</b> Pickup items
 <br><b>hud.AM_MISSILE</b> Missiles, fireballs, etc
 <br><b>hud.AM_SCENERY</b> Scenery items
+
+<p><b>hud.get_average_color(image)</b>
+<br>
+Will return an RGB vector with the average color of the named image lump
+
+<p><b>hud.get_average_hue(image)</b>
+<br>
+Will return an RGB vector with the average hue of the named image lump
+
+<p><b>hud.get_lightest_color(image)</b>
+<br>
+Will return an RGB vector with the lightest color of the named image lump
+
+<p><b>hud.get_darkest_color(image)</b>
+<br>
+Will return an RGB vector with the darkest color of the named image lump
+
+<p><b>hud.get_average_top_border_color(image)</b>
+<br>
+Will return an RGB vector with the average top border color of the named image lump
+
+<p><b>hud.get_average_bottom_border_color(image)</b>
+<br>
+Will return an RGB vector with the average bottom border color of the named image lump
 
 <p><b><u>* Audio Functions</u></b>
 <br>
@@ -244,7 +279,7 @@ Returns the slot number (i.e. BINDKEY) of the weapon the player is currently hol
 
 <p><b>player.ammo(type)</b>
 <br>
-Returns the amount of ammo the player is carrying (not including any ammo inside the clips of weapons). The 'type' parameter is a number in the range 1-24. For more readable code, one of the following names can be used instead:
+Returns the amount of ammo the player is carrying (not including any ammo inside the clips of weapons). The 'type' parameter is a number in the range 1-99. For more readable code, one of the following names can be used instead:
 <br>player.BULLETS player.PELLETS
 <br>player.SHELLS player.NAILS
 <br>player.ROCKETS player.GRENADES
@@ -260,7 +295,7 @@ Returns the main ammo quantity for the player's current weapon. This is zero for
 
 <p><b>player.ammo_type(ATK)</b>
 <br>
-Returns the ammo type of the player's current weapon for the given attack (primary or secondary). The result is in the range 1-24, or can be 0 for the special case of NOAMMO. The 'ATK' parameter is 1 for the primary attack, 2 for the secondary attack, and is compulsory.
+Returns the ammo type of the player's current weapon for the given attack (primary or secondary). The result is in the range 1-99, or can be 0 for the special case of NOAMMO. The 'ATK' parameter is 1 for the primary attack, 2 for the secondary attack, and is compulsory.
 
 <p><b>player.ammo_pershot(ATK)</b>
 <br>
@@ -314,26 +349,60 @@ Returns the tag of the current sector we are in.
 <br>
 Checks FLATS.DDF for corresponding 'flatname' and plays the sfx associated with this flat.
 
+<p><b>player.rts_enable_tagged(tag)</b>
+<br>
+Run an RTS script, where 'tag' is the RTS script to be called.
+
+
+<p><b><u>* Counter stuff</u></b>
+<br>
+
+<p><b>player.counter(type)</b>
+<br>
+Returns the amount of a counter type the player is carrying. The 'type' parameter is a number in the range 1-99. 
+
+<p><b>player.countermax(type)</b>
+<br>
+Returns the maximum amount of a counter type the player can hold. The 'type' parameter is the same as the player.counter() function.
+
+<p><b>player.set_counter(type, value)
+</b>
+<br>
+Allows us to set the amount of a counter type the player has. The 'type' parameter is a number in the range 1-99. The 'value' is the new amount the counter will have.  
+
 
 <p><b><u>* Inventory stuff</u></b>
 <br>
 
 <p><b>player.inventory(type)</b>
 <br>
-Returns the amount of an inventory type the player is carrying. The 'type' parameter is a number in the range 1-25. 
+Returns the amount of an inventory type the player is carrying. The 'type' parameter is a number in the range 1-99. 
 
 <p><b>player.inventorymax(type)</b>
 <br>
 Returns the maximum amount of an inventory type the player can carry. The 'type' parameter is the same as the player.inventory() function.
 
+<p><b>player.inv_prev_key()
+</b>
+<br>
+Returns 1 if the 'Inventory Previous' key has been pressed.
+
+<p><b>player.inv_next_key()
+</b>
+<br>
+Returns 1 if the 'Inventory Next' key has been pressed.
+
+<p><b>player.inv_use_key()
+</b>
+<br>
+Returns 1 if the 'Inventory USE' key has been pressed.
+
 <p><b>player.use_inventory(type)
 </b>
 <br>
-Use/spend an inventory item. The 'type' parameter is a number in the range 1-25. The amount of this item will be decreased by 1 and an RTS script tagged INVENTORY<type> will be called i.e. TAG INVENTORY01 in RTS.  
+Use/spend an inventory item. The 'type' parameter is a number in the range 1-99. The amount of this item will be decreased by 1 and an RTS script tagged INVENTORY<type> will be called i.e. TAG INVENTORY01 in RTS.  
 
-<p><b>player.inventory_events()</b>
-<br>
-Handling for 'Inventory Previous', 'Inventory Use', and 'Inventory Next' key presses. Returns a vector (XYZ type value) where First value(X) is inventory_previous, second(Y) is inventory_use, third(Z) is inventory_next. Easiest way to read these values individually is via math.getx(), math.gety() and math.getz()
+
 
 
 
