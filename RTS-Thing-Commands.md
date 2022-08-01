@@ -208,6 +208,22 @@ inside that talks to you, or sells weapons and ammo.
 <td>Use this to force toggle a weapon change for the player</td>
 <td>&lt;weapon&gt; is the weapon to change to</td>
 </tr>
+
+<tr><td>REPLACE_WEAPON</td><td>&lt;Old weapon&gt; &lt;New weapon&gt;</td>
+<td>Use this to replace one weapon with another instantly(no up/down states run) if the player has it. 
+It doesn't matter if we have the old one currently selected or not</td>
+<td>&lt;Old weapon&gt; is the weapon to be replaced.
+<br>&lt;New weapon&gt; is the weapon to change to.
+</td>
+</tr>
+
+<tr><td>WEAPON_EVENT</td><td>&lt;Weapon&gt; &lt;State&gt;</td>
+<td>This is used to force select a weapon and go to a certain state (defined in its WEAPONS.DDF entry)</td>
+<td>&lt;Weapon&gt; the name from WEAPONS.DDF, like 'PISTOL'
+<br>&lt;State&gt; is the state we want the weapon to go into.
+</td>
+</tr>
+
 </tbody>
 </table>
 
