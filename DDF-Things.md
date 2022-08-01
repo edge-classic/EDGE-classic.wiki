@@ -556,6 +556,16 @@ IMMUNITY_CLASS=CV; //immune against close attacks and attacks of a custom Attack
 
 <tr>
 
+<td>KILL_BENEFIT</td>
+
+<td>[benefit]</td>
+
+<td>A list of benefits (separated by commas) which a player recieves when they kill this object. See below for benefit format.</td>
+
+</tr>
+
+<tr>
+
 <td>LAUNCH_SOUND</td>
 
 <td>[sound]</td>
@@ -1432,6 +1442,15 @@ WEAKNESS.CLASS=CV; //weak against close attacks and attacks of a custom Attack_c
 
 <tr>
 
+<td>NO_TRIGGER_LINES</td>
+
+<td>Object cannot trigger any special linedefs i.e. monsters with this flag won't be able to open doors.</td>
+
+</tr>
+
+
+<tr>
+
 <td>NOBLOCKMAP</td>
 
 <td>Object is visible but cannot be interacted with.</td>
@@ -1496,6 +1515,14 @@ WEAKNESS.CLASS=CV; //weak against close attacks and attacks of a custom Attack_c
 
 <tr>
 
+<td>NO_SPLASH</td>
+
+<td>Object causes no effects (i.e water splashes) on a floor defined in DDFFLAT as having an IMPACT_OBJECT. Useful for stuff like a falling leaf.</td>
+
+</tr>
+
+<tr>
+
 <td>NOZBUFFER</td>
 
 <td>Allows a bunch of small objects close to each other (and with this special) to get fully drawn. Mainly useful for stuff like smoke puffs or blood to prevent Z-fighting when there are many of them in a small area.</td>
@@ -1539,6 +1566,14 @@ WEAKNESS.CLASS=CV; //weak against close attacks and attacks of a custom Attack_c
 <td>SHOOTABLE</td>
 
 <td>Object can be damaged.</td>
+
+</tr>
+
+<tr>
+
+<td>SHOVEABLE</td>
+
+<td>Object can be moved around if we push up against it. (i.e.  Heretics pods).</td>
 
 </tr>
 
@@ -2343,6 +2378,14 @@ It's also possible to jump directly to a certain state e.g. BECOME(IMP,CHASE:2)<
 
 <tr>
 
+<td>PLAYSOUND_BOSS</td>
+
+<td>Similar to PLAYSOUND but will play the sound at full volume regardless of ALWAYS_LOUD flag.</td>
+
+</tr>
+
+<tr>
+
 <td>RANGE_ATTACK</td>
 
 <td>Starts a range attack</td>
@@ -2663,6 +2706,16 @@ Benefits are used by the INITIAL_BENEFIT and PICKUP_BENEFIT commands in things.d
 <td>Specifies the limit for inventory. The player's current limit for the inventory type is increased up to the value in brackets (or unchanged if it was already that high).</td>
 </tr>
 
+<tr>
+<td>Counter</td>
+<td>Specifies a Counter. The player receives the Counter item (value in brackets is how much), up to the current limit for that type.</td>
+</tr>
+
+<tr>
+<td>CounterLimit</td>
+<td>Specifies the limit for a Counter. The player's current limit for the Counter type is increased up to the value in brackets (or unchanged if it was already that high).</td>
+</tr>
+
 
 </tbody>
 
@@ -2804,75 +2857,21 @@ Benefits are used by the INITIAL_BENEFIT and PICKUP_BENEFIT commands in things.d
 
 <tr>
 
-<td>AMMO16</td>
+<td>...</td>
 
-<td>AMMO16.LIMIT</td>
-
-</tr>
-
-<tr>
-
-<td>AMMO17</td>
-
-<td>AMMO17.LIMIT</td>
+<td>...</td>
 
 </tr>
 
 <tr>
 
-<td>AMMO18</td>
+<td>AMMO99</td>
 
-<td>AMMO18.LIMIT</td>
-
-</tr>
-
-<tr>
-
-<td>AMMO19</td>
-
-<td>AMMO19.LIMIT</td>
+<td>AMMO99.LIMIT</td>
 
 </tr>
 
-<tr>
 
-<td>AMMO20</td>
-
-<td>AMMO20.LIMIT</td>
-
-</tr>
-
-<tr>
-
-<td>AMMO21</td>
-
-<td>AMMO21.LIMIT</td>
-
-</tr>
-
-<tr>
-
-<td>AMMO22</td>
-
-<td>AMMO22.LIMIT</td>
-
-</tr>
-
-<tr>
-
-<td>AMMO23</td>
-
-<td>AMMO23.LIMIT</td>
-
-</tr>
-
-<tr>
-
-<td>AMMO24</td>
-
-<td>AMMO24.LIMIT</td>
-
-</tr>
 
 </tbody>
 
@@ -3185,7 +3184,7 @@ Health and Armour:
 
 </table>
 
-**Inventory:**
+**Inventory and InventoryLimit:**
 
 <table border="1" cellspacing="0" cellpadding="2">
 
@@ -3207,16 +3206,36 @@ Health and Armour:
 <tr><td>INVENTORY13</td>   <td>INVENTORY13.LIMIT</td></tr>
 <tr><td>INVENTORY14</td>   <td>INVENTORY14.LIMIT</td></tr>
 <tr><td>INVENTORY15</td>   <td>INVENTORY15.LIMIT</td></tr>
-<tr><td>INVENTORY16</td>   <td>INVENTORY16.LIMIT</td></tr>
-<tr><td>INVENTORY17</td>   <td>INVENTORY17.LIMIT</td></tr>
-<tr><td>INVENTORY18</td>   <td>INVENTORY18.LIMIT</td></tr>
-<tr><td>INVENTORY19</td>   <td>INVENTORY19.LIMIT</td></tr>
-<tr><td>INVENTORY20</td>   <td>INVENTORY20.LIMIT</td></tr>
-<tr><td>INVENTORY21</td>   <td>INVENTORY21.LIMIT</td></tr>
-<tr><td>INVENTORY22</td>   <td>INVENTORY22.LIMIT</td></tr>
-<tr><td>INVENTORY23</td>   <td>INVENTORY23.LIMIT</td></tr>
-<tr><td>INVENTORY24</td>   <td>INVENTORY24.LIMIT</td></tr>
-<tr><td>INVENTORY25</td>   <td>INVENTORY25.LIMIT</td></tr>
+<tr><td>...</td>   <td>...</td></tr>
+<tr><td>INVENTORY99</td>   <td>INVENTORY99.LIMIT</td></tr>
+
+</tbody>
+</table>
+
+**Counter and CounterLimit:**
+
+<table border="1" cellspacing="0" cellpadding="2">
+
+<tbody>
+
+<tr><th>COUNTER TYPE</th><th>COUNTER LIMIT TYPE</th></tr>
+<tr><td>LIVES (aka COUNTER01)</td> <td>LIVES.LIMIT</td></tr>
+<tr><td>SCORE (aka COUNTER02)</td>  <td>SCORE.LIMIT</td></tr>
+<tr><td>MONEY (aka COUNTER03)</td> <td>MONEY.LIMIT</td></tr>
+<tr><td>EXPERIENCE (aka COUNTER04)</td>   <td>EXPERIENCE.LIMIT</td></tr>
+<tr><td>COUNTER05</td>   <td>COUNTER05.LIMIT</td></tr>
+<tr><td>COUNTER06</td>   <td>COUNTER06.LIMIT</td></tr>
+<tr><td>COUNTER07</td>   <td>COUNTER07.LIMIT</td></tr>
+<tr><td>COUNTER08</td>   <td>COUNTER08.LIMIT</td></tr>
+<tr><td>COUNTER09</td>   <td>COUNTER09.LIMIT</td></tr>
+<tr><td>COUNTER10</td>   <td>COUNTER10.LIMIT</td></tr>
+<tr><td>COUNTER11</td>   <td>COUNTER11.LIMIT</td></tr>
+<tr><td>COUNTER12</td>   <td>COUNTER12.LIMIT</td></tr>
+<tr><td>COUNTER13</td>   <td>COUNTER13.LIMIT</td></tr>
+<tr><td>COUNTER14</td>   <td>COUNTER14.LIMIT</td></tr>
+<tr><td>COUNTER15</td>   <td>COUNTER15.LIMIT</td></tr>
+<tr><td>...</td>   <td>...</td></tr>
+<tr><td>COUNTER99</td>   <td>COUNTER99.LIMIT</td></tr>
 
 </tbody>
 </table>
