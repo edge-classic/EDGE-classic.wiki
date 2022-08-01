@@ -424,11 +424,33 @@ The commands used for weapon entries are as follows:
 
 <tr>
 
+<td>Y_ADJUST</td>
+
+<td>[integer]</td>
+
+<td>
+Will offset the weapon sprites in Y (negative numbers move it down, positive numbers move it up). Mainly for Heretic compatibility (were most weapons have a Y_ADJUST=-15)</td>
+
+</tr>
+
+<tr>
+
+<td>ZOOM_FACTOR</td>
+<td>[float]</td>
+<td>
+When this is used, the weapon has a zoom capability. The value is how much zoom we want, for example 2.0 is double, 3.0 is triple. Setting it to 0.0 disables zooming.
+</td>
+
+</tr>
+
+<tr>
+
 <td>ZOOM_FOV</td>
 
 <td>[float]</td>
 
-<td>When this is used, the weapon has a zoom capability. The value is the FOV angle, for example 10\. Should be used in conjunction with the levels.ddf special LIMIT_ZOOM, which prevents zooming unless the player is holding a weapon with zoom capability.</td>
+<td>When this is used, the weapon has a zoom capability. The value is the FOV angle, for example 10\. Should be used in conjunction with the levels.ddf special LIMIT_ZOOM, which prevents zooming unless the player is holding a weapon with zoom capability.
+<br><i>Deprecated</i>, should use <b>ZOOM_FACTOR</b> instead.</td>
 
 </tr>
 
@@ -650,6 +672,13 @@ The following actions can be used in weapon states:
 
 <th>DESCRIPTION</th>
 
+</tr>
+
+<tr>
+<td>BECOME</td>
+<td>
+Allows a weapon to turn into another weapon. The name must be given in brackets, e.g. BECOME(SUPER_PISTOL). 
+<br>It's also possible to jump directly to a certain state e.g.  BECOME(SUPER_PISTOL,READY:2)</td>
 </tr>
 
 <tr>
@@ -967,7 +996,7 @@ CROS:B:5:NORMAL:NOTHING,#CROSSHAIR;</td>
 
 <a name="ammo"><font size="+1">**AMMO Types**</font></a>
 
-The following ammo types are available in edge. These include the regular Doom and Doom2 ammo types, as well as 12 new ones specially for use in EDGE:
+The following ammo types are available in edge. These include the regular Doom and Doom2 ammo types, as well as 94 new ones specially for use in EDGE:
 
 <table border="1" cellpadding="2" cellspacing="0">
 
@@ -1111,71 +1140,15 @@ The following ammo types are available in edge. These include the regular Doom a
 
 <tr>
 
-<td>AMMO16</td>
+<td>...</td>
 
-<td>Can be for anything</td>
-
-</tr>
-
-<tr>
-
-<td>AMMO17</td>
-
-<td>Can be for anything</td>
+<td>...</td>
 
 </tr>
 
 <tr>
 
-<td>AMMO18</td>
-
-<td>Can be for anything</td>
-
-</tr>
-
-<tr>
-
-<td>AMMO19</td>
-
-<td>Can be for anything</td>
-
-</tr>
-
-<tr>
-
-<td>AMMO20</td>
-
-<td>Can be for anything</td>
-
-</tr>
-
-<tr>
-
-<td>AMMO21</td>
-
-<td>Can be for anything</td>
-
-</tr>
-
-<tr>
-
-<td>AMMO22</td>
-
-<td>Can be for anything</td>
-
-</tr>
-
-<tr>
-
-<td>AMMO23</td>
-
-<td>Can be for anything</td>
-
-</tr>
-
-<tr>
-
-<td>AMMO24</td>
+<td>AMMO99</td>
 
 <td>Can be for anything</td>
 
