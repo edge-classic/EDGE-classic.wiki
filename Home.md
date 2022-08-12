@@ -20,11 +20,7 @@ specify those with the `-file` parameter, like so:
   * Harmony
 
 * Partial Support (Can be completed, some gameplay features that don't impact completion altered or not present yet, some bugs):
-  * Heretic (Inventory system implemented, but all item effects still need testing)
-  * HacX version 2.0 (Must be loaded as a PWAD with HacX 1.2 as the IWAD; some ZDoom-specific features not present)
+  * Heretic/Blasphemer (Inventory system implemented, but all item effects still need testing)
   * REKKR (Must be loaded as a PWAD for The Ultimate Doom/Freedoom Phase 1; seems to work fine but more testing is needed to see if there are issues)
-
-* Initial Support (Game will load and launch, may or may not be able to complete, bugs or missing assets):
-  * Blasphemer (Roughly the same level of support as Heretic, graphical assets have not been fully defined resulting in missing textures, etc)
 
 
