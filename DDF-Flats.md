@@ -30,9 +30,9 @@ where [thing] is an entry in THINGS.DDF. When the flat is shot, the [thing] will
 The following is an example of a complete flat entry for Heretic basic water flat "FLTWAWA1"::
 
 `[FLTWAWA1]`  
-`FOOTSTEP = "FSWAT?";`  
-`IMPACT_OBJECT="WATER_SPLASH";`  
-`LIQUID = "THIN";`  
+`FOOTSTEP = "FSWAT?";  // the noise our footsteps will make`  
+`IMPACT_OBJECT="WATER_SPLASH";  // the object spawned by shooting this flat`  
+`LIQUID = "THIN";  // water swirls faster than mud`  
 
 \
 \
