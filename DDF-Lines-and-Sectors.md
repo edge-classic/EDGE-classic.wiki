@@ -678,9 +678,10 @@ When combined with GLASS=TRUE, will replace the mid-texture with this one instea
 Causes this line type to (a)be blocking and (b)will apply the LINE_EFFECT= specials BLOCK_SHOTS and BLOCK_SIGHT if specified.
 <br>Once the line is activated(normally via SHOOT) then 
 <br>(1) line will be set to unblocking, 
-<br>(2)BLOCK_SHOTS and BLOCK_SIGHT will be removed, 
+<br>(2) BLOCK_SHOTS and BLOCK_SIGHT will be removed, 
 <br>(3) the mid-texture will be removed. 
 <br>If combined with EFFECT_OBJECT then you can spawn shards of broken glass when the line "breaks" for example. NOTE: GLASS=TRUE should be used with COUNT=1
+<br> If used with LINE_PARTS, then we try and use that texture as the BROKEN_TEXTURE instead of just removing the current midtex.
 </td>
 </tr>
 
@@ -792,16 +793,20 @@ Causes this line type to (a)be blocking and (b)will apply the LINE_EFFECT= speci
 </tr>
 
 <tr>
-
 <td>L</td>
-
 <td>LINE_EFFECT</td>
-
 <td>[special]</td>
-
-<td>Specifies the type of line to line effect to use. Primarily for Boom compatability. Options are TRANSLUCENT, VECTOR_SCROLL, OFFSET_SCROLL, SCALE_TEX, SKEW_TEX, SKY_TRANSFER, LIGHT_WALL, UNBLOCK_THINGS, BLOCK_SHOTS and BLOCK_SIGHT. A comma seperated list can be used to specify multiple effects.  
+<td>Specifies the type of line to line effect to use. Primarily for Boom compatability. Options are TRANSLUCENT, TAGGED_OFFSET_SCROLL, VECTOR_SCROLL, OFFSET_SCROLL, SCALE_TEX, SKEW_TEX, SKY_TRANSFER, LIGHT_WALL, UNBLOCK_THINGS, BLOCK_SHOTS and BLOCK_SIGHT. A comma seperated list can be used to specify multiple effects.  
 Note that for these to work, you need to set AUTO=TRUE</td>
-
+</tr>
+<tr>
+<td>L</td>
+<td>LINE_PARTS</td>
+<td>[special]</td>
+<td>
+Values can be LEFT_LOWER, LEFT_UPPER, RIGHT_LOWER or RIGHT_UPPER.<br>
+When combined with GLASS=TRUE, will replace the mid-texture with this one instead of just removing it i.e. for shooting out a vent and replacing it with a broken vent. See GLASS command above.
+ </td>
 </tr>
 
 <tr>
@@ -937,6 +942,10 @@ SCROLL_YSPEED = -3.0;
 <td>How fast the wall scrolls. (Normal value is 1).</td>
 
 </tr>
+
+<tr><td>L</td><td>SCROLL_TYPE</td><td>[special]</td><td>
+This can be DISPLACE or ACCEL. 
+<br>Affects the PUSH_THINGS, SCROLL_FLOOR, SCROLL_CEILING, VECTOR_SCROLL, and TAGGED_OFFSET_SCROLL specials. </td></tr>
 
 <tr>
 
@@ -1929,4 +1938,4 @@ The following key types can be used in EDGE.
 \
 \
 \
-_DDF docs written by Andy Baker and Ziggy Gnarly, with updates by Andrew Apted, Andy Brewood and Luke Brennan. © EDGE Team, et al. 1998 - 2021._
+_DDF docs written by Andy Baker and Ziggy Gnarly, with updates by Andrew Apted, Andy Brewood and Luke Brennan. © EDGE Team, et al. 1998 - 2022._
