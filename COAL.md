@@ -243,7 +243,7 @@ Returns true if the player currently has the specified key, which is a number fr
 
 <p><b>player.has_power(power)</b>
 <br>
-Returns true if the player currently has the specified powerup. The 'power' parameter is a number from 1 to 9. For more readable code, the following names can be used:
+Returns true if the player currently has the specified powerup. The 'power' parameter is a number from 1 to 10. For more readable code, the following names can be used:
 <br>player.INVULN
 <br>player.BERSERK
 <br>player.INVIS
@@ -253,6 +253,7 @@ Returns true if the player currently has the specified powerup. The 'power' para
 <br>player.JET_PACK
 <br>player.NIGHT_VIS
 <br>player.SCUBA
+<br>player.TIME_STOP
 
 <p><b>player.power_left(power)</b>
 <br>
@@ -484,6 +485,11 @@ Returns a random number between 0 and 10.
 <p><b>strings.find(s,TextToFind)</b>
 <br>
 Argument "s" is the string to be searched, argument "TextToFind" is what we're looking for. Will find a sub-string at ANY position. Returns position it was found at or -1 if not found.
+
+<p><b>mapobject.count(thingID)</b>
+<br>
+Returns the number of objects of this type on the map. 
+</p>
 
 </body>
 </html>
