@@ -491,5 +491,40 @@ Argument "s" is the string to be searched, argument "TextToFind" is what we're l
 Returns the number of objects of this type on the map. 
 </p>
 
+<p><b>player.query_object(MaxDistance, WhatInfo)</b>
+<br>
+Returns information about the currently targetted thing. <br>
+- <i>MaxDistance</i> is the limit to how far we can query an object in map units.<br>
+- <i>WhatInfo</i> is to specify what information we want exactly and is a number from 1 to 5:<br>
+ 1 (NAME)<br>
+ 2 (CURRENT_HEALTH)<br>
+ 3 (SPAWN_HEALTH)<br>
+ 4 (PICKUP_BENEFIT)<br>
+ 5 (KILL_BENEFIT)<br>
+</p>
+<p><b>mapobject.query_tagged(ThingMapTag, WhatInfo)</b>
+<br>
+Returns information about the thing with the tag we specified. <br>
+- <i>ThingMapTag</i> is the map tag we assigned to the object.<br>
+- <i>WhatInfo</i> is the same as player.query_object()<br>
+</p>
+
+<p><b>player.query_weapon(MaxDistance, WhatInfo, [secAttackInfo])</b>
+<br>
+Returns information about the currently targetted weapon. <br>
+- <i>MaxDistance</i> is the limit to how far we can query a weapon in map units.<br>
+- <i>WhatInfo</i> is to specify what information we want exactly and is a number from 1 to 9:<br>
+ 1 (NAME)<br>
+ 2 (ZOOM FACTOR)<br>
+ 3 (AMMOTYPE)<br>
+ 4 (AMMOPERSHOT)<br>
+ 5 (CLIPSIZE)<br>
+ 6 (DAMAGE Nominal)<br>
+ 7 (DAMAGE Max)<br>
+ 8 (RANGE)<br>
+ 9 (AUTOMATIC)<br>
+- <i>secAttackInfo</i> is optional, and is the same as WhatInfo but applies only to the weapons secondary attack. 
+</p>
+
 </body>
 </html>
