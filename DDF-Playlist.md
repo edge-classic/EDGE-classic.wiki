@@ -52,7 +52,7 @@ Where each command is as follows:
 
 <td>[TYPE]</td>
 
-<td>This can be MIDI, MUS, MP3, OGG, XMP, GME or SID and should refer to the type of music source that is being used.</td>
+<td>This can be MIDI, MUS, MP3, OGG, FLAC, XMP, GME, SID, VGM, IMF280, IMF560 or IMF700 and should refer to the type of music source that is being used.</td>
 
 </tr>
 
@@ -60,7 +60,8 @@ Where each command is as follows:
 
 <td>[FORMAT]</td>
 
-<td>If the music is in a wadfile, this must be LUMP, if the music is a file on the hard drive this must be FILE.</td>
+<td>If the music is in a wadfile, this must be <b>LUMP</b>. 
+<br>If the music is a file on the hard drive this must be <b>FILE</b>.</td>
 
 </tr>
 
@@ -68,7 +69,7 @@ Where each command is as follows:
 
 <td>[SONG NAME]</td>
 
-<td>Name of the actual file in the wadfile or on the hard drive, or the CD track number. Entries with an underscore "_" in **require** quotes around the name (e.g. "D_DEAD").</td>
+<td>Name of the actual file in the wadfile or on the hard drive. Entries with an underscore "_" in **require** quotes around the name (e.g. "D_DEAD").</td>
 
 </tr>
 
@@ -87,4 +88,4 @@ The following are examples of different playlist entries:
 \
 \
 \
-_DDF docs written by Andy Baker and Ziggy Gnarly, with updates by Andrew Apted, Andy Brewood and Luke Brennan. © EDGE Team, et al. 1998 - 2021._
+_DDF docs written by Andy Baker and Ziggy Gnarly, with updates by Andrew Apted, Andy Brewood and Luke Brennan. © EDGE Team, et al. 1998 - 2022._
