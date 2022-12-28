@@ -6,9 +6,27 @@ DDFSTYLE allows you to define the background color/image and text font/color/sca
 
 Each entry describes a section of the UI and consists of a unique name, enclosed in square brackets, followed by a series of commands that define the "style" to use. To modify one of the default styles EDGE uses you must use the appropriate hard-coded entry name:
 
-`DEFAULT   RTS_MENU   MENU  MAIN_MENU   OPTIONS   GAMEPLAY_OPTIONS   DIALOG   CONSOLE   STATS   AUTOMAP   CHOOSE_EPISODE   CHOOSE_SKILL`
+`MENU 
+MAIN_MENU 
+CHOOSE_SKILL 
+CHOOSE_EPISODE 
+LOAD_MENU 
+SAVE_MENU 
+OPTIONS 
+EXIT_SCREEN 
+STATS 
+CONSOLE 
+INTERLEVEL_TEXT 
+CAST_SCREEN 
+MESSAGES 
+IMPORTANT_MESSAGES 
+RTS_TIP 
+AUTOMAP 
+HOST_NETGAME`
 
-Note that RTS_MENU is limited to allow only the BACKGROUND.???? commands, others like TEXT.???? do not work.
+Note that <b>RTS_TIP</b> is limited to allow only the TEXT.FONT command: other stuff like text size, colour etc. depends on the RTS tip slot definition.
+<br><br>
+
 
 **<font size="+1">BACKGROUND COMMANDS</font>**
 
@@ -79,13 +97,18 @@ Example: BACKGROUND.COLOUR = #FF9030; //Orange</td>
 
 </tr>
 
+<TR><TD>SPECIAL</TD><TD>[special]</TD><TD>
+A comma separated list of special flags. See below.</td></tr>
+
 </tbody>
 
 </table>
 
+<br><br>
+
 **<font size="+1">TEXT, ALT, TITLE or HELP COMMANDS</font>**
 
-The following is a list of the commands can be used after the ".": i.e. TEXT.FONT:
+The following is a list of the commands that can be used after the ".": i.e. TEXT.FONT:
 
 <table border="1" cellspacing="0" cellpadding="2">
 
@@ -151,6 +174,92 @@ The following is a list of the commands can be used after the ".": i.e. TEXT.FON
 
 </tr>
 
+<tr><td>.X_OFFSET</td><td>[float]</td><td>
+Can be used to offset text-based menus </td></tr>
+
+<tr><td>.Y_OFFSET</td><td>[float]</td><td>
+Can be used to offset text-based menus </td></tr>
+
+</tbody>
+
+</table>
+
+<br><br>
+
+**<font size="+1">Specific COMMANDS for Menu items</font>**
+
+The following is a list of the commands can be used to change ECs Menus:
+
+<table border="1" cellspacing="0" cellpadding="2">
+
+<tbody>
+
+<tr>
+
+<th>COMMAND</th>
+
+<th>TYPE</th>
+
+<th>EXPLANATION</th>
+
+</tr>
+
+<TR><TD>ENTRY_ALIGNMENT</TD><TD>[string]</TD><TD>
+Used to set text/image alignment for menu item names. The value can be: 'LEFT', 'CENTER' or 'RIGHT'.</TD></TR>
+
+<TR><TD>CURSOR.POSITION</TD><TD>[string]</TD><TD>
+Used to determine cursor position relative to menu item. The value can be: 'LEFT', 'CENTER', 'RIGHT' or 'BOTH'.<br>
+"BOTH" will drawn the cursor in both LEFT/RIGHT positions. Defaults to "LEFT".</TD></TR>
+
+<tr><td>CURSOR.BORDER </td><td>[boolean]</td><td>
+Only has an effect when the cursor position is set to CENTER. Will scale up to the dimensions of the tallest menu item. Good for highlights/frames/border style cursors.
+</td></tr>
+
+<tr><td>CURSOR.TRANSLUCENCY</td><td>[percentage]</td><td>
+The percentage of translucency. 0% is invisible, while 100% is visible.
+</td></tr>
+
+<TR><TD>CURSOR.IMAGE</TD><TD>[image name]</TD><TD>
+The image to use instead of the default for this menu's cursor.</TD></TR>
+
+<TR><TD>CURSOR.STRING</TD><TD>[string]</TD><TD>
+If present, will use these characters from the style's font as the cursor instead of an image.</TD></TR>
+
+<tr><td>CURSOR.SCALING</td><td>[boolean]</td><td>
+Will set whether or not the cursor scales proportionally to menu item heights. Defaults to true.
+</td></tr>
+
+</tbody>
+
+</table>
+
+<br><br>
+
+**<font size="+1">SPECIALS</font>**
+
+These allow some control over the ways the image is used.
+
+<table border="1" cellspacing="0" cellpadding="2">
+
+<tbody>
+
+<tr>
+<th>SPECIAL</th>
+<th>EXPLANATION</th>
+</tr>
+
+<TR><TD>TILED </TD><TD>
+Background image should tile (otherwise covers whole area).</TD></TR>
+
+<TR><TD>TILED_NOSCALE</TD><TD>
+Background image should tile (1:1 pixels)</TD></TR>
+
+<TR><TD>NO_STRETCH_FULLSCREEN</TD><TD>
+Background image will NOT be stretched to fill the screen</TD></TR>
+
+<TR><TD>CURSOR_RIGHT</TD><TD>
+Menu cursor will be drawn on the right side of menu entries</TD></TR>
+
 </tbody>
 
 </table>
@@ -175,4 +284,4 @@ The following is an example of an RTS_MENU style entry:
 \
 \
 \
-_DDF docs written by Andy Baker and Ziggy Gnarly, with updates by Andrew Apted, Andy Brewood and Luke Brennan. © EDGE Team, et al. 1998 - 2021._
+_DDF docs written by Andy Baker and Ziggy Gnarly, with updates by Andrew Apted, Andy Brewood and Luke Brennan. © EDGE Team, et al. 1998 - 2022._
