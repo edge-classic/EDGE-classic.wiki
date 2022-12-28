@@ -489,6 +489,10 @@ GHOST_CLASS=MV; //missile attacks and attacks of a custom Attack_class V would p
 
 </tr>
 
+<tr><td>HEAR_DISTANCE</td><td>[float]</td><td>
+Sets the maximum number of map units a monster can hear. 
+</td></tr>
+
 <tr>
 
 <td>HEIGHT</td>
@@ -924,6 +928,10 @@ RESISTANCE_CLASS=CV; //resistant against close attacks and attacks of a custom A
 <td>Sets the left and right field of view for a monster. A value of 180 means the monster will see in all directions (180 degrees left, 180 degrees right for a total of 360 degrees)</td>
 
 </tr>
+
+<tr><td>SIGHT_DISTANCE</td><td>[float]</td><td>
+Sets the maximum number of map units a monster can see. 
+<br>Note that this will override SIGHT_SLOPE, and range attacks will not take place if the monster cannot see the target. </td></tr>
 
 <tr>
 
@@ -2208,6 +2216,12 @@ It's also possible to jump directly to a certain state e.g. BECOME(IMP,CHASE:2)<
 
 </tr>
 
+<tr><td>JUMP_LIQUID</td><td>
+Similar to the previous JUMP action, except this only triggers if the thing is in contact with a floor flat indicated as LIQUID in DDFFLATS. Possible use is killing a monster if he touches water for example.</td></tr>
+
+<tr><td>JUMP_SKY</td><td>
+Similar to the previous JUMP_LIQUID action, except this only triggers if the thing is in an outdoor sector i.e. ceiling is sky. Possible use is to make a flying monster become non-flying for example.</td></tr>
+
 <tr>
 
 <td>KILLSOUND</td>
@@ -2335,6 +2349,9 @@ It's also possible to jump directly to a certain state e.g. BECOME(IMP,CHASE:2)<
 <td>Causes this object to move up by the amount specified in brackets.</td>
 
 </tr>
+
+<tr><td>NOISE_ALERT</td><td>
+Will cause nearby monsters to be alerted. Add it to a monsters death states so his final groan will warn nearby monsters to expect trouble ;)</td></tr>
 
 <tr>
 
@@ -3179,6 +3196,9 @@ Health and Armour:
 <td>The scuba allows the player to breathe underwater! Be warned though, the air does not last forever.</td>
 
 </tr>
+
+<tr><td>POWERUP_TIMESTOP</td><td>
+Everything in the gameworld stops, except the player! This includes any rockets you might fire, so switch to your fists or bullets instead ;)</td></tr>
 
 </tbody>
 
