@@ -247,6 +247,13 @@ The following is a list of additional commands that are accepted by each image e
 
 <tr>
 
+<td>FORCE_PRECACHE &nbsp;</td>
+<td>Force pre-cacheing an image into memory. Useful for images used in COAL or RTS.</td>
+
+</tr>
+
+<tr>
+
 <td>CROSSHAIR</td>
 
 <td>For weapon crosshair sprites: center vertically on screen.</td>
@@ -277,6 +284,14 @@ The following is a list of additional commands that are accepted by each image e
 
 </tr>
 
+<tr>
+
+<td>GRAYSCALE</td>
+
+<td>Will force image (for this definition) to be in grayscale even if the original lump/file isn't.</td>
+
+</tr>
+
 </tbody>
 
 </table>
@@ -295,4 +310,4 @@ The following is an example of a complete image entry:
 \
 \
 \
-_DDF docs written by Andy Baker and Ziggy Gnarly, with updates by Andrew Apted, Andy Brewood and Luke Brennan. © EDGE Team, et al. 1998 - 2021._
+_DDF docs written by Andy Baker and Ziggy Gnarly, with updates by Andrew Apted, Andy Brewood and Luke Brennan. © EDGE Team, et al. 1998 - 2023._
