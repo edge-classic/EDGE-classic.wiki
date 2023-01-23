@@ -177,6 +177,14 @@ Will return an RGB vector with the average top border color of the named image l
 <br>
 Will return an RGB vector with the average bottom border color of the named image lump
 
+<p><b>hud.rts_enable(tag)</b>
+<br>
+Run an RTS script, where 'tag' is the RTS script to be called.
+
+<p><b>hud.rts_isactive(tag)</b>
+<br>
+Returns 1 if the RTS script "tag" is currently enabled, 0 if disabled.
+
 <p><b><u>* Audio Functions</u></b>
 <br>
 <p><b>hud.play_sound(name)</b>
@@ -349,11 +357,6 @@ Returns the tag of the current sector we are in.
 <p><b>player.play_footstep(flatname)</b>
 <br>
 Checks FLATS.DDF for corresponding 'flatname' and plays the sfx associated with this flat.
-
-<p><b>player.rts_enable_tagged(tag)</b>
-<br>
-Run an RTS script, where 'tag' is the RTS script to be called.
-
 
 <p><b><u>* Counter stuff</u></b>
 <br>
