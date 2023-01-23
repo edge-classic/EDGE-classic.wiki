@@ -106,7 +106,7 @@ A comma separated list of special flags. See below.</td></tr>
 
 <br><br>
 
-**<font size="+1">TEXT, ALT, TITLE or HELP COMMANDS</font>**
+**<font size="+1">TEXT, ALT, TITLE, HELP or SELECTED COMMANDS</font>**
 
 The following is a list of the commands that can be used after the ".": i.e. TEXT.FONT:
 
