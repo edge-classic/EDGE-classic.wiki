@@ -630,6 +630,18 @@ Note: old QUADRATIC and LINEAR types have been deprecated.</td>
 
 <tr>
 
+<td>TRACE_ANGLE</td>
+
+<td>[float]</td>
+
+<td>Specifies how sharply a homing missile can turn while following a target. The value is an angle.</td>
+
+</tr>
+
+<tr>
+
+<tr>
+
 <td>TRANSLUCENCY</td>
 
 <td>[percentage]</td>
