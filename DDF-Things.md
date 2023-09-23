@@ -485,7 +485,8 @@ GHOST_CLASS=MV; //missile attacks and attacks of a custom Attack_class V would p
 
 <td>[special]</td>
 
-<td>When this thing is in a sector, it adds light to the nearest floor, ceiling or wall in that sector. When the thing is a dynamic light, it creates a "glow" effect on that surface from the dynamic light (differently to normal). For non-dlight things, it just makes the surface brighter (as if sector's level was higher). Allowed options are FLOOR and CEILING.</td>
+<td>When this thing is in a sector, it adds light to the nearest floor, ceiling or wall in that sector. When the thing is a dynamic light, it creates a "glow" effect on that surface from the dynamic light (differently to normal). For non-dlight things, it just makes the surface brighter (as if sector's level was higher). Allowed options are FLOOR, CEILING and WALL.
+In the case of WALL, the thing should be touching the wall to be lit.</td>
 
 </tr>
 
