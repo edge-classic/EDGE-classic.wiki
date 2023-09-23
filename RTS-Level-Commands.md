@@ -76,6 +76,28 @@ Same if you want to change the ceiling and floor, you'll need
 to use two seperate entries.
 </p></td>
 </tr>
+
+
+<tr>
+<td><span class="rts">FOG_SECTOR</span></td>
+<td>&lt;tag&gt; &lt;fog colour&gt; &lt;fog density&gt; &lt;ABSOLUTE&gt;</td>
+<td>Use this to change the fog level of a sector (or multiple sectors, if they share the same tag).</td>
+<td>&lt;tag&gt; is the sector tag in your map editor.
+<p>
+&lt;fog colour&gt; references a colormap entry in COLMAP.DDF. Can also be set to SAME (preserves the existing value) or CLEAR (sets it to the default (no fog) values).
+</p>
+<p>
+&lt;fog density&gt; is the amount to add to the current level. Use a positive number to raise the fog level, and a negative number to lower it. The maximum is 100%, the minimum is -100%. Can also be set to SAME (preserves the existing value) or CLEAR (sets it to the default (no fog) values).
+</p>
+<p>
+&lt;ABSOLUTE&gt; if used means the amount will be set to the current level, not added to the current level.
+</p>
+<p>
+You can use this command multiple times, for example to change the fog level of multiple sectors in a single script. You could also combine it with TAGGED_REPEATABLE for a gradual fog change instead of an instant change to the desired level (obviously this won't work with ABSOLUTE).
+</p>
+</td>
+
+
 <tr>
 <td><span class="rts">LIGHT_SECTOR</span></td>
 <td>&lt;tag&gt; &lt;light change&gt;</td>
@@ -236,4 +258,4 @@ DOOM2's MAP08 (Tricks and Traps).
 \
 \
 _RTS docs written by many contributors. Original RTS Docs from <a href="http://edge.sourceforge.net/rts_online/start.htm">EDGE_
-_Engine Home Page</a>. EDGE Classic updates by Yamato. Problems with the docs, errors and comments should be directed to the Yamato at DoomWorld Forums or Arcades3d.net forum._
+_Engine Home Page</a>._
