@@ -185,6 +185,10 @@ Run an RTS script, where 'tag' is the RTS script to be called.
 <br>
 Returns 1 if the RTS script "tag" is currently enabled, 0 if disabled.
 
+<p><b>hud.rts_disable(tag)</b>
+<br>
+Stop an RTS script, where 'tag' is the RTS script to be stopped.
+
 <p><b><u>* Audio Functions</u></b>
 <br>
 <p><b>hud.play_sound(name)</b>
@@ -356,7 +360,7 @@ Returns the tag of the current sector we are in.
 
 <p><b>player.play_footstep(flatname)</b>
 <br>
-Checks FLATS.DDF for corresponding 'flatname' and plays the sfx associated with this flat.
+Checks FLATS.DDF for corresponding 'flatname' and plays the sfx associated with this flat. Returns 0 if unsuccessful i.e. no corresponding FLATS.DDF entry exists.
 
 <p><b><u>* Counter stuff</u></b>
 <br>
