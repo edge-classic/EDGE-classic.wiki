@@ -128,6 +128,9 @@ How long, in tics, to wait after writing all the text.</td></tr>
 <tr><td>SECRET_MAP</td><td>[string]</td><td>
 The level to go to if the secret exit is found.</td></tr>
 
+<tr><td><A HREF="#SKY_STRETCH">SKY_STRETCH</A></td><td>[flags]</td><td>
+See below</td></tr>
+
 <tr><td>SKY_TEXTURE</td><td>[lumpname]</td><td>
 The texture for the sky for this level.</td></tr>
 
@@ -235,6 +238,31 @@ Turns Weapon Kick effects on for the level.</td></tr>
 
 </table>
 
+<p>
+<A NAME="SKY_STRETCH"> <font size=+1><b>SKY_STRETCH Flags</b></font></A>
+</p>
+<p>
+These special flags force methods of drawing non-skybox skies.
+</p>
+
+<table BORDER=1 CELLSPACING=0 CELLPADDING=2>
+<tr><th>SPECIAL</th><th>DESCRIPTION</th></tr>
+
+<tr><td>MIRROR</td><td>
+Will invert the sky texture at the horizon, scaled to account for vertical mouselook.</td></tr>
+
+<tr><td>REPEAT</td><td>
+Will repeat the sky texture at the horizon, scaled to account for vertical mouselook.</td></tr>
+
+
+<tr><td>STRETCH</td><td>
+Will stretch from top to bottom to avoid texture repeat, scaled to account for vertical mouselook. 
+<br>Does not preserve the original width/height ratio of the image.</td></tr>
+
+<tr><td>VANILLA</td><td>
+Will draw the sky texture once, but does not scale or otherwise account for vertical mouselook.</td></tr>
+
+</table>
 <p>
 
 Most flags can be used with a modifying
