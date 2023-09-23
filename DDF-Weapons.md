@@ -142,6 +142,9 @@ The commands used for weapon entries are as follows:
 
 </tr>
 
+<tr><td>IGNORE_CROSSHAIR_SCALING</td><td>[boolean]</td><td>
+If TRUE, and this weapon has custom crosshair sprites, they will not be affected by Video menu option "Crosshair Size".</td></tr>
+
 <tr>
 
 <td>HIT_SOUND</td>
