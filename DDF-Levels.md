@@ -63,6 +63,12 @@ Picture to draw which can be used to override the intermission background define
 Specifies which episode the map belongs to. e.g always HELL_ON_EARTH
 for Doom2.</td></tr>
 
+<tr><td>INDOOR_FOG_COLOR</td><td>[colmap entry]</td><td>
+Sets the fog color for all indoor sectors to the RGB value of the provided colormap entry in colmap.ddf. </td></tr>
+
+<tr><td>INDOOR_FOG_DENSITY</td><td>[percentage]</td><td>
+Sets the fog density for all indoor sectors to the provided percentage. </td></tr>
+
 <tr><td>LEAVING_BACKGROUND</td><td>[lumpname]</td><td>
 Picture to draw which can be used to override the intermission background defined in games.ddf on a per level basis.</td></tr>
 
@@ -79,6 +85,12 @@ Picture of the level's name for the intermissions.</td></tr>
 
 <tr><td>NEXT_MAP</td><td>[string]</td><td>
 The level to go to when this level is finished.</td></tr>
+
+<tr><td>OUTDOOR_FOG_COLOR</td><td>[colmap entry]</td><td>
+Sets the fog color for all outdoor sectors to the RGB value of the provided colormap entry in colmap.ddf. </td></tr>
+
+<tr><td>OUTDOOR_FOG_DENSITY</td><td>[percentage]</td><td>
+Sets the fog density for all outdoor sectors to the provided percentage. </td></tr>
 
 <tr><td>PARTIME</td><td>[time]</td><td>
 The par time for this level.</td></tr>
