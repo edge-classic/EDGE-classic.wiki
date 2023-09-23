@@ -796,7 +796,7 @@ Causes this line type to (a)be blocking and (b)will apply the LINE_EFFECT= speci
 <td>L</td>
 <td>LINE_EFFECT</td>
 <td>[special]</td>
-<td>Specifies the type of line to line effect to use. Primarily for Boom compatability. Options are TRANSLUCENT, TAGGED_OFFSET_SCROLL, VECTOR_SCROLL, OFFSET_SCROLL, SCALE_TEX, SKEW_TEX, SKY_TRANSFER, LIGHT_WALL, UNBLOCK_THINGS, BLOCK_SHOTS and BLOCK_SIGHT. A comma seperated list can be used to specify multiple effects.  
+<td>Specifies the type of line to line effect to use. Primarily for Boom compatability. Options are TRANSLUCENT, TAGGED_OFFSET_SCROLL, VECTOR_SCROLL, OFFSET_SCROLL, SCALE_TEX, SKEW_TEX, SKY_TRANSFER, LIGHT_WALL, UNBLOCK_THINGS, BLOCK_SHOTS, BLOCK_SIGHT, STRETCH_TEX_WIDTH and STRETCH_TEX_HEIGHT. A comma seperated list can be used to specify multiple effects.  
 Note that for these to work, you need to set AUTO=TRUE</td>
 </tr>
 <tr>
