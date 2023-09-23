@@ -1142,6 +1142,14 @@ For example `PROJECTILE_SPECIAL=MISSILE, DROPOFF, NOBLOCKMAP;`
 
 <tr>
 
+<td>PRESERVE_MOMENTUM</td>
+
+<td>Will add the x/y/z momentum of the projectile attack source to the newly created projectile. For slow projectiles from fast moving shooters, so they aren't outrun by the shooter.</td>
+
+</tr>
+
+<tr>
+
 <td>SLIDER</td>
 
 <td>Will make projectile slide when it hits a wall.</td>
