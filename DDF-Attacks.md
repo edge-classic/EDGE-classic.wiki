@@ -206,43 +206,45 @@ Example of use: In the attack you have DAMAGE.DEATH_STATE=BURNKILL and in your m
 </tr>
 
 <tr>
-
 <td>DAMAGE.PAIN_STATE</td>
-
 <td>[STATE]</td>
-
 <td>The custom states to be used (defined in things.ddf) when this attack causes pain to a creature.</td>
-
 </tr>
 
 <tr>
-
 <td>DAMAGE.VAL</td>
-
 <td>[float]</td>
-
 <td>On its own, this command sets a fixed amount of damage done by the attack. It can also be combined with either the DAMAGE.MAX or DAMAGE.ERROR commands to allow a range of possible damage values.</td>
-
 </tr>
 
 <tr>
+<td>DAMAGE.DAMAGE_IF_BENEFIT</td>
+<td>[benefit]</td>
+<td>A list of benefits (separated by commas): Player will take damage if they have at least one of these benefits. See below for benefit format.  </td>
+</tr>
 
+<tr>
+<td>DAMAGE.DAMAGE_UNLESS_BENEFIT</td>
+<td>[benefit]</td>
+<td>A list of benefits (separated by commas): Player will take damage unless they have at least one of these benefits. See below for benefit format.  </td>
+</tr>
+
+<tr><td>DAMAGE.FLASH_COLOUR</td>
+<td>[colourmap]</td>
+<td>Allows a custom color to be used as the pain effect when a player is hit by this damage type i.e. to emulate effects like Hexen's cold/poison damage.</td>
+</tr>
+
+
+<tr>
 <td>DEATH_SOUND</td>
-
 <td>[sound]</td>
-
 <td>The sound played when the projectile explodes.</td>
-
 </tr>
 
 <tr>
-
 <td>DLIGHT.COLOUR</td>
-
 <td>[special]</td>
-
 <td>This value is the colour to use for any dynamic lighting associated with the projectile. It's value takes the form of three pairs of digits in hexadecimal E.g. #RRGGBB to specify the proportion of each of the three colours in the mix. So for example #FF0000 would be pure red, #990000 would be a darker red and #FFFFFF would be a bright white. Experimentation is probably the best way to find the colour you want.</td>
-
 </tr>
 
 <tr>
@@ -276,26 +278,32 @@ Example of use: In the attack you have DAMAGE.DEATH_STATE=BURNKILL and in your m
 </tr>
 
 <tr>
-
 <td>DLIGHT.TYPE</td>
-
 <td>[special]</td>
-
 <td>This value is the type of dynamic lighting to use for the projectile. Possible values are:  
 MODULATE (light is multiplied with the wall texture),  
 ADD (adds the light to the texture).  
 Note: old QUADRATIC and LINEAR types have been deprecated.</td>
+</tr>
 
+
+<tr>
+<td>DUALATTACK1</td>
+<td>[attack]</td>
+<td>Attack number 1 to use for an attack of type DUALATTACK. A dual attack can execute other dual attacks, but cannot reference itself</td>
+</tr>
+
+
+<tr>
+<td>DUALATTACK2</td>
+<td>[attack]</td>
+<td>Attack number 2 to use for an attack of type DUALATTACK. A dual attack can execute other dual attacks, but cannot reference itself</td>
 </tr>
 
 <tr>
-
 <td>ENGAGED_SOUND</td>
-
 <td>[sound]</td>
-
 <td>The sound to make when attacking.</td>
-
 </tr>
 
 <tr>
@@ -741,7 +749,7 @@ LIT00-LIT99: This allows fine-grained control of dynamic lights. LIT00 is the sa
 
 ## Special States
 
-The following are predefined state names that have specifc purposes:
+The following are predefined state names that have specific purposes:
 
 <table border="1" cellspacing="0" cellpadding="1">
 
@@ -810,27 +818,28 @@ In DDF, player and monster attacks are completely interchangeable. You could mak
 </tr>
 
 <tr>
-
 <td>CLOSECOMBAT</td>
-
 <td>Any close combat attack, like the demon's bite, the baron's scratch, or the chainsaw.</td>
-
 </tr>
 
 <tr>
+<td>DUALATTACK</td>
+<td>Can execute two independent attack definitions with a single action. DUALATTACK1/2 must both be present, even if referring to the same attack.</td>
+</tr>
 
+<tr>
 <td>FIXED_SPREADER</td>
-
 <td>Launches missiles in an ordered way like the Mancubus.</td>
-
 </tr>
 
 <tr>
+<td>PSYCHIC</td>
+<td>Instant ranged direct damage attack. Will not cause infighting.</td>
+</tr>
 
+<tr>
 <td>PROJECTILE</td>
-
 <td>Launch a single missile at the target. e.g. Rockets, Imp Fireballs.</td>
-
 </tr>
 
 <tr>
@@ -984,19 +993,18 @@ You can combine one or more terms such as
 </tr>
 
 <tr>
-
 <td>NO_TRIGGER_LINES</td>
-
 <td>This attack will not trigger any special linedef types it passes or strikes.</td>
-
 </tr>
 
 <tr>
+<td>PLAYER_ATTACK</td>
+<td>The attack behaves as if originating from the player, even if it's an indirect secondary attack: this ensures the player gets his VAMPIRE health and KillBenefits.</td>
+</tr>
 
+<tr>
 <td>PRESTEP_SPAWN</td>
-
 <td>Moves a SPAWNED object slightly forward so it is not spawned on top of it's master.</td>
-
 </tr>
 
 <tr>
@@ -1515,4 +1523,4 @@ The following are examples of complete attack entries:
 \
 \
 \
-_DDF docs written by Andy Baker and Ziggy Gnarly, with updates by Andrew Apted, Andy Brewood and Luke Brennan. © EDGE Team, et al. 1998 - 2021._
+_DDF docs written by Andy Baker and Ziggy Gnarly, with updates by Andrew Apted, Andy Brewood and Luke Brennan. © EDGE Team, et al. 1998 - 2024._
