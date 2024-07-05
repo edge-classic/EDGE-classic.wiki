@@ -187,7 +187,9 @@ angle to face, the z height to spawn, and the mlook angle. Makes the thing spawn
   </td><td>(Same as above)</td></tr><tr><td>SPAWN_THING_AMBUSH</td><td>&lt;thing id&gt; &lt;X&gt; &lt;Y&gt; &lt;Angle&gt; &lt;Z&gt; &lt;mlook&gt;</td><td>This command spawns a new monster or item on the map.
 You can set the point where you want the monster to spawn, the
 angle to face, the z height to spawn, and the mlook angle. Spawns the thing in ambush mode
-  (some editors call this deaf mode).</td><td>(Same as above)</td></tr><tr><td>THING_EVENT</td><td>&lt;thing id&gt; &lt;State&gt;</td><td>This is used to force a thing to certain states (defined in its
+  (some editors call this deaf mode).</td><td>(Same as above)</td></tr>
+  
+<tr><td>THING_EVENT</td><td>&lt;thing id&gt; &lt;State&gt; TAG=[TAG] </td><td>This is used to force a thing to certain states (defined in its
 THINGS.DDF entry).
 </td><td>&lt;thing id&gt; can be the name or number from THINGS.DDF, like
 "IMP" or "3001".
@@ -198,7 +200,18 @@ space (the use button) which causes a friendly monster to
 enter states that make him talk, give advice, or a hint. You
 could also do events like make a weapons house, and a merchant
 inside that talks to you, or sells weapons and ammo.
-</p></td></tr>
+</p>
+<p>
+[Tag] is the specific ID for this &quot;thing&quot; which uniquely identifies it from amongst other &quot;things&quot; of the same type. Basically this is EDGEs implementation of the &quot;TID&quot; used in Hexen editing. Say you have 3 IMPS and you want to single out one in particular for a messy death later on: you assign a unique [Tag] to that IMP when you SPAWN_THING him, and then later in the script you could use either THING_EVENT or DAMAGE_MONSTERS with the [Tag] of our unfortunate Imp to hurt only him, and not ALL the other Imps.
+</p>
+</td></tr>
+
+<tr><td>REPLACE_THING</td><td>&lt;Old Thing&gt; &lt;New Thing&gt;</td>
+<td>Use this to substitute one map thing with another. For randomizer scripts.</td>
+<td>&lt;Old Thing&gt; is the thing to be replaced.
+<br>&lt;New Thing&gt; is the thing to change to.
+</td>
+</tr>
 
 <tr><td>TELEPORT_TO_START</td><td>no arguments</td>
 <td>Simply teleport the player back to player 1 start</td>
@@ -259,5 +272,4 @@ This script forces the thing with tag #200 to enter the MISSILE state.
 \
 \
 \
-_RTS docs written by many contributors. Original RTS Docs from <a href="http://edge.sourceforge.net/rts_online/start.htm">EDGE_
-_Engine Home Page</a>. EDGE Classic updates by Yamato. Problems with the docs, errors and comments should be directed to the Yamato at DoomWorld Forums or Arcades3d.net forum._
+_RTS docs written by many contributors. _
