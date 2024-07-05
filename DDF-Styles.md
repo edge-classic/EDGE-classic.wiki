@@ -106,7 +106,7 @@ A comma separated list of special flags. See below.</td></tr>
 
 <br><br>
 
-**<font size="+1">TEXT, ALT, TITLE, HELP or SELECTED COMMANDS</font>**
+**<font size="+1">TEXT, ALT, TITLE, HELP, HEADER or SELECTED COMMANDS</font>**
 
 The following is a list of the commands that can be used after the ".": i.e. TEXT.FONT:
 
@@ -284,4 +284,4 @@ The following is an example of an RTS_MENU style entry:
 \
 \
 \
-_DDF docs written by Andy Baker and Ziggy Gnarly, with updates by Andrew Apted, Andy Brewood and Luke Brennan. © EDGE Team, et al. 1998 - 2022._
+_DDF docs written by Andy Baker and Ziggy Gnarly, with updates by Andrew Apted, Andy Brewood and Luke Brennan. © EDGE Team, et al. 1998 - 2024._
