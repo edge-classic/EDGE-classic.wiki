@@ -20,6 +20,13 @@ Options are "THIN" or "THICK". Currently affects swirl/dynamic liquid parameters
 <TR><TD>IMPACT_OBJECT</TD><TD>[thing]</TD><TD>
 where [thing] is an entry in THINGS.DDF. When the flat is shot, the [thing] will be spawned at the impact point (e.g. for splashes from water).</td></tr>
 
+<TR><TD>SINK_DEPTH</TD><TD>[percentage]</TD><TD>
+Will drop player's view height by the given percentage when standing on the flat in question and will also clip sprites on this flat and sink them by a roughly equivalent amount.
+<br>Does not apply when the sector is using 3D floors, swimmable/deep water, or similar effects</td></tr>
+
+<TR><TD>BOB_DEPTH</TD><TD>[percentage]</TD><TD>
+Corpses and items will bob up and down while resting on the flat in question.
+<br>Does not apply when the sector is using 3D floors, swimmable/deep water, or similar effects</td></tr>
 
 </tbody>
 
@@ -37,4 +44,4 @@ The following is an example of a complete flat entry for Heretic basic water fla
 \
 \
 \
-_DDF doc written by Luke Brennan. © EDGE Team, et al. 1998 - 2022._
+_DDF doc written by Luke Brennan. © EDGE Team, et al. 1998 - 2024._
