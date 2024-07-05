@@ -72,4 +72,4 @@ The following is an example of a complete <b>TRUETYPE</b> font entry:
     SPACING = -3;  //make the letters bunch up a bit closer 
 \
 \
-_DDF docs written by Andy Baker and Ziggy Gnarly, with updates by Andrew Apted, Andy Brewood and Luke Brennan. © EDGE Team, et al. 1998 - 2022._
+_DDF docs written by Andy Baker and Ziggy Gnarly, with updates by Andrew Apted, Andy Brewood and Luke Brennan. © EDGE Team, et al. 1998 - 2024._
