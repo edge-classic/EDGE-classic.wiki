@@ -95,14 +95,7 @@ NightmareCheck="are you sure? this skill level\n"
                                 "isn't even remotely fair.\n\npress y or n.";  
 EndNetGame="you can't end a netgame!\n\npress a key.";  
 EndGameCheck="are you sure you want to end the game?\n\npress y or n.";  
-
-// ************************************************************** Gamma correction levels
-
-GammaOff="Gamma correction OFF";  
-GammaLevelOne ="Gamma correction level 1";  
-GammaLevelTwo ="Gamma correction level 2";  
-GammaLevelThree="Gamma correction level 3";  
-GammaLevelFour ="Gamma correction level 4";  
+ 
 
 // ************************************************************** Pickups *********** Armour.. see things.ddf
 
@@ -173,75 +166,40 @@ NeedAllForDoor="You need all keys to open this door";
 
 // ************************************************************** Level names (for map screen).. see levels.ddf
 
-Map01Desc="level 1: entryway";  
-Map02Desc="level 2: underhalls";  
-Map03Desc="level 3: the gantlet";  
-Map04Desc="level 4: the focus";  
-Map05Desc="level 5: the waste tunnels";  
-Map06Desc="level 6: the crusher";  
-Map07Desc="level 7: dead simple";  
-Map08Desc="level 8: tricks and traps";  
-Map09Desc="level 9: the pit";  
-Map10Desc="level 10: refueling base";  
-Map11Desc="level 11: 'o' of destruction!";  
-Map12Desc="level 12: the factory";  
-Map13Desc="level 13: downtown";  
-Map14Desc="level 14: the inmost dens";  
-Map15Desc="level 15: industrial zone";  
-Map16Desc="level 16: suburbs";  
-Map17Desc="level 17: tenements";  
-Map18Desc="level 18: the courtyard";  
-Map19Desc="level 19: the citadel";  
-Map20Desc="level 20: gotcha!";  
-Map21Desc="level 21: nirvana";  
-Map22Desc="level 22: the catacombs";  
-Map23Desc="level 23: barrels o' fun";  
-Map24Desc="level 24: the chasm";  
-Map25Desc="level 25: bloodfalls";  
-Map26Desc="level 26: the abandoned mines";  
-Map27Desc="level 27: monster condo";  
-Map28Desc="level 28: the spirit world";  
-Map29Desc="level 29: the living end";  
-Map30Desc="level 30: icon of sin";  
-Map31Desc="level 31: wolfenstein";  
-Map32Desc="level 32: grosse";  
+Map01Desc="Entryway";
+Map02Desc="Underhalls";
+Map03Desc="The gantlet";
+Map04Desc="The focus";
+Map05Desc="The waste tunnels";
+Map06Desc="The crusher";
+Map07Desc="Dead simple";
+Map08Desc="Tricks and traps";
+Map09Desc="The pit";
+Map10Desc="Refueling base";
+Map11Desc="'O' of destruction!";
+Map12Desc="The factory";
+Map13Desc="Downtown";
+Map14Desc="The inmost dens";
+Map15Desc="Industrial zone";
+Map16Desc="Suburbs";
+Map17Desc="Tenements";
+Map18Desc="The courtyard";
+Map19Desc="The citadel";
+Map20Desc="Gotcha!";
+Map21Desc="Nirvana";
+Map22Desc="The catacombs";
+Map23Desc="Barrels o' fun";
+Map24Desc="The chasm";
+Map25Desc="Bloodfalls";
+Map26Desc="The abandoned mines";
+Map27Desc="Monster condo";
+Map28Desc="The spirit world";
+Map29Desc="The living end";
+Map30Desc="Icon of sin";
+Map31Desc="Wolfenstein";
+Map32Desc="Grosse";  
 
-// ************************************************************** Multiplayer chat strings etc.
 
-DefaultCHATMACRO1="I'm ready to kick butt!";  
-DefaultCHATMACRO2="I'm OK.";  
-DefaultCHATMACRO3="I'm not looking too good!";  
-DefaultCHATMACRO4="Help!";  
-DefaultCHATMACRO5="You suck!";  
-DefaultCHATMACRO6="Next time, scumbag...";  
-DefaultCHATMACRO7="Come here!";  
-DefaultCHATMACRO8="I'll take care of it.";  
-DefaultCHATMACRO9="Yes";  
-DefaultCHATMACRO0="No";  
-
-TALKTOSELF1="You mumble to yourself";  
-TALKTOSELF2="Who's there?";  
-TALKTOSELF3="You scare yourself";  
-TALKTOSELF4="You start to rave";  
-TALKTOSELF5="You've lost it...";  
-
-UnsentMsg="[Message unsent]";  
-Sent="[Message Sent]";  
-
-ChatKeys="gibr";  
-
-BotSpawn="Death Bot Spawn Detected...";  
-
-// ************************************************************** Player names for MP player
-
-Player1Name="Green: ";  
-Player2Name="Indigo: ";  
-Player3Name="Brown: ";  
-Player4Name="Red: ";  
-Player5Name="Gold: ";  
-Player6Name="Blue: ";  
-Player7Name="DkBlue: ";  
-Player8Name="Pink: ";  
 
 // ************************************************************** Automap feature toggles
 
@@ -384,116 +342,127 @@ ZoneMemoryAlloc= "Z_Init: Init Zone Memory Allocation. \n";
 Notice= "==============================================================================\n"  
                 " This is EDGE: a project that is based upon the Doom Source Code released by \n"  
                 " John Carmack of Id Software in December 1997\. The work on this project is \n"  
-                " designed, and implemented by the EDGE Team (http://edge.sourceforge.net/). \n"  
+                " and implemented by the EDGE-Classic Team (https://edge-classic.github.io). \n"  
                 "==============================================================================\n";  
 
-// ************************************************************** Joystick configuration messages
+// ************************************************************** Main Menu texts
 
-JoystickCentre= "CENTRE the joystick\n\npress a key.";  
-JoystickTL= "Push the joystick to the UPPER LEFT corner\n\npress a key.";  
-JoystickBR= "Push the joystick to the BOTTOM RIGHT corner\n\npress a key.";  
-JoystickHAT= "Move the hat to the %s position\n\npress a key.";  
-JoyThrottleMAX= "Set the throttle to MAXIMUM\n\npress a key.";  
-JoyThrottleMIN= "Set the throttle to MINIMUM\n\npress a key.";  
-JoystickCentreT= "CENTRE the joystick and press a key:";  
-JoystickTLT= "Push the joystick to the UPPER LEFT corner and press a key:";  
-JoystickBRT= "Push the joystick to the BOTTOM RIGHT corner and press a key:";  
-JoystickHATT= "Move the hat to the %s position and press a key:";  
-JoyThrottleMAXT= "Set the throttle to MAXIMUM and press a key:";  
-JoyThrottleMINT= "Set the throttle to MINIMUM and press a key:";  
+MainNewGame="New Game";
+MainOptions="Options";
+MainLoadGame="Load Game";
+MainSaveGame="Save Game";
+MainReadThis="Read This!";
+MainQuitGame="Quit Game"; 
 
-// ************************************************************** Graphic mode errors
+MenuSkill="Choose skill level:";
+MenuDifficulty1="I'm too young to die.";
+MenuDifficulty2="Hey, not too rough.";
+MenuDifficulty3="Hurt me plenty.";
+MenuDifficulty4="Ultra-Violence.";
+MenuDifficulty5="Nightmare!";
 
-ModeSelErrT= "Unable to Initialise Graphics Mode %d x %d x %dc!";  
-ModeSelErr= "Unable to Initialise\nGraphics Mode %d x %d x %dc!\n\npress a key.";  
+MenuOptions="Options";
+MenuVideo="Video Options";
+MenuResolution="Screen Options";
+MenuScreen="Screen Options";
+MenuMouse="Mouse / Controller";
+MenuSound="Sound Options";
+MenuGameplay="Gameplay Options";
+MenuPerformance="Performance Options";
+MenuAccessibility="Accessibility Options";
+MenuBinding="Key Bindings";
+
 
 // ************************************************************** Menu option text
 
-OptStandardControls="Standard Controls";  
-OptExtendedControls="Extended Controls";  
-OptSetResolution="Set Resolution";  
-OptVideoOptions="Video Options";  
-OptGameplayOptions="Gameplay Options";  
-OptAnalogueOptions="Analogue Options";  
-OptLanguage="Language";  
-OptMessages="Messages";  
-OptSwapStereo="Swap Stereo";  
-OptSoundVolume="Sound Volume";  
-OptMusicVolume="Music Volume";  
-OptResetToRecommended="Reset to Recommended";  
-OptResetToOriginalDoom="Reset to Original Doom";  
-OptBrightness="Brightness";  
-OptScreensize="Screensize";  
-OptFieldOfView="Field Of View";  
-OptZoomedFOV="Zoomed FOV";  
-OptTranslucency="Translucency";  
-OptMipmapping="Mipmapping";  
-OptSmoothing="Smoothing";  
-OptShadows="Shadows";  
-OptDynamicLighting="Dynamic Lighting";  
-OptCrosshair="Crosshair";  
-OptMapRotation="Map Rotation";  
-OptMapOverlay="Map Overlay";  
-OptScreenComposition="Screen Composition";  
-OptTeleportationeffect="Teleportation effect";  
-OptReverseeffect="Reverse effect";  
-OptTeleportFlash="Teleport Flash";  
-OptWipemethod="Wipe method";  
-OptReversedwipe="Reversed wipe";  
-OptStretchSky="Stretch Sky";  
-OptCyanRed3dEffect="Cyan/Red 3d effect";  
-OptChangeSize="Change Size";  
-OptChangeDepth="Change Depth";  
-OptSetResolution="Set Resolution";  
-OptTestResolution="Test Resolution";  
-Optanalogueoptionssize="analogueoptionssize";  
-OptInvertMouse="Invert Mouse";  
-OptMouseXAxis="Mouse X Axis";  
-OptMouseYAxis="Mouse Y Axis";  
-OptMouseSpeed="MouseSpeed";  
-OptMLookSpeed="MLook Speed";  
-OptTwoStageTurning="Two-Stage Turning";  
-OptTurningSpeed="Turning Speed";  
-OptSideMoveSpeed="Side Move Speed";  
-OptForwardMoveSpeed="Forward Move Speed";  
-OptJoystickXAxis="Joystick X Axis";  
-OptJoystickYAxis="Joystick Y Axis";  
-OptCalibrateJoystick="Calibrate Joystick";  
-Optplayoptionssize="playoptionssize";  
-OptTrue3DGameplay="True 3D Gameplay";  
-OptAutoAiming="AutoAiming";  
-OptJumping="Jumping";  
-OptCrouching="Crouching";  
-OptMoreBlood="More Blood";  
-OptExtras="Extras";  
-OptGravity="Gravity";  
-OptEnemyRespawnMode="Enemy Respawn Mode";  
-OptItemRespawn="Item Respawn";  
-OptFastMonsters="Fast Monsters";  
-OptRespawn="Respawn";  
-OptPrimaryAttack="Primary Attack";  
-OptSecondaryAtk="Secondary Atk";  
-OptUseItem="Use Item";  
-OptWalkForward="Walk Forward";  
-OptWalkBackwards="Walk Backwards";  
-OptTurnLeft="Turn Left";  
-OptTurnRight="Turn Right";  
-OptMoveUp="Move Up";  
-OptMoveDown="Move Down";  
-OptToggleAutorun="Toggle Autorun";  
-OptRun="Run";  
-OptStrafeLeft="Strafe Left";  
-OptStrafeRight="Strafe Right";  
-OptStrafe="Strafe";  
-OptLookUp="Look Up";  
-OptLookDown="Look Down";  
-OptCenterView="Center View";  
-OptZoomInOut="Zoom in/out";  
-Opt180DegreeTurn="180 degree turn";  
-OptJump="Jump";  
-OptMouseLook="Mouse Look";  
-OptMapToggle="Map Toggle";  
-OptMultiplayTalk="Multiplay Talk";  
+OptStandardControls="Standard Controls";
+OptExtendedControls="Extended Controls";
+OptSetResolution="Screen Options";
+OptVideoOptions="Video Options";
+OptSoundOptions="Sound Options";
+OptGameplayOptions="Gameplay Options";
+OptPerformanceOptions="Performance Options";
+OptAnalogueOptions="Analogue Options";
+OptLanguage="Language";
+OptMessages="Messages";
+OptSwapStereo="Swap Stereo";
+OptSoundVolume="Sound Volume";
+OptMusicVolume="Music Volume";
+OptResetToRecommended="Reset to Recommended";
+OptResetToOriginalDoom="Reset to Original Doom";
+OptBrightness="Brightness";
+OptScreensize="Screensize";
+OptFieldOfView="Field Of View";
+OptZoomedFOV="Zoomed FOV";
+OptTranslucency="Translucency";
+OptMipmapping="Mipmapping";
+OptSmoothing="Smoothing";
+OptShadows="Shadows";
+OptDynamicLighting="Dynamic Lighting";
+OptCrosshair="Crosshair";
+OptMapRotation="Map Rotation";
+OptMapOverlay="Map Overlay";
+OptScreenComposition="Screen Composition";
+OptTeleportationeffect="Teleportation effect";
+OptReverseeffect="Reverse effect";
+OptTeleportFlash="Teleport Flash";
+OptWipemethod="Wipe method";
+OptReversedwipe="Reversed wipe";
+OptStretchSky="Stretch Sky";
+OptCyanRed3dEffect="Cyan/Red 3d effect";
+OptChangeSize="Change Size";
+OptChangeDepth="Change Depth";
+OptSetResolution="Screen Options";
+OptTestResolution="Test Resolution";
+Optanalogueoptionssize="analogueoptionssize";
+OptInvertMouse="Invert Mouse";
+OptMouseXAxis="Mouse X Axis";
+OptMouseYAxis="Mouse Y Axis";
+OptMouseSpeed="MouseSpeed";
+OptMLookSpeed="MLook Speed";
+OptTwoStageTurning="Two-Stage Turning";
+OptTurningSpeed="Turning Speed";
+OptSideMoveSpeed="Side Move Speed";
+OptForwardMoveSpeed="Forward Move Speed";
+OptJoystickXAxis="Joystick X Axis";
+OptJoystickYAxis="Joystick Y Axis";
+OptCalibrateJoystick="Calibrate Joystick";
+Optplayoptionssize="playoptionssize";
+OptTrue3DGameplay="True 3D Gameplay";
+OptAutoAiming="AutoAiming";
+OptJumping="Jumping";
+OptCrouching="Crouching";
+OptMoreBlood="More Blood";
+OptExtras="Extras";
+OptGravity="Gravity";
+OptQuickLoad="Quick Load";
+OptEnemyRespawnMode="Enemy Respawn Mode";
+OptItemRespawn="Item Respawn";
+OptFastMonsters="Fast Monsters";
+OptRespawn="Respawn";
+OptPrimaryAttack="Primary Attack";
+OptSecondaryAtk="Secondary Atk";
+OptUseItem="Use Item";
+OptWalkForward="Walk Forward";
+OptWalkBackwards="Walk Backwards";
+OptTurnLeft="Turn Left";
+OptTurnRight="Turn Right";
+OptMoveUp="Move Up";
+OptMoveDown="Move Down";
+OptToggleAutorun="Toggle Autorun";
+OptRun="Run";
+OptStrafeLeft="Strafe Left";
+OptStrafeRight="Strafe Right";
+OptStrafe="Strafe";
+OptLookUp="Look Up";
+OptLookDown="Look Down";
+OptCenterView="Center View";
+OptZoomInOut="Zoom in/out";
+Opt180DegreeTurn="180 degree turn";
+OptJump="Jump";
+OptMouseLook="Mouse Look";
+OptMapToggle="Map Toggle";
+OptMultiplayTalk="Multiplay Talk"; 
 
 // ************************************************************** Menu screen tips
 
@@ -512,24 +481,7 @@ Blood="Enables extra gore mode...";
 True3d="Enables jumping over things, flight etc...";  
 ChangeRes="Sets Screen resolution, hicolour mode";  
 
-// ************************************************************** Messages displayed when quiting
-
-QuitMsg1="please don't leave, there's more\ndemons to toast!";  
-QuitMsg2="let's beat it -- this is turning\ninto a bloodbath!";  
-QuitMsg3="i wouldn't leave if i were you.\ndos is much worse.";  
-QuitMsg4="you're trying to say you like dos\nbetter than me, right?";  
-QuitMsg5="don't leave yet -- there's a\ndemon around that corner!";  
-QuitMsg6="ya know, next time you come in here\ni'm gonna toast ya.";  
-QuitMsg7="go ahead and leave. see if i care.";  
-QuitMsg8="you want to quit?\nthen, thou hast lost an eighth!";  
-QuitMsg9="don't go now, there's a \ndimensional shambler waiting\nat the dos prompt!";  
-QuitMsg10="get outta here and go back\nto your boring programs.";  
-QuitMsg11="if i were your boss, i'd \n deathmatch ya in a minute!";  
-QuitMsg12="look, bud. you leave now\nand you forfeit your body count!";  
-QuitMsg13="just leave. when you come\nback, i'll be waiting with a bat.";  
-QuitMsg14="you're lucky i don't smack\nyou for thinking about leaving.";  
-QuitMsg15="don't quit now! we're \nstill spending your money!";  
-QuitMsg16="THIS IS NO MESSAGE!\nPage intentionally left blank.";  
+ 
 
 // ************************************************************** Sounds played when quiting
 
@@ -605,4 +557,4 @@ idhom="idhom";
 \
 \
 \
-_DDF docs written by Andy Baker and Ziggy Gnarly, with updates by Andrew Apted, Andy Brewood and Luke Brennan. © EDGE Team, et al. 1998 - 2021._
+_DDF docs written by Andy Baker and Ziggy Gnarly, with updates by Andrew Apted, Andy Brewood and Luke Brennan. © EDGE Team, et al. 1998 - 2024._
