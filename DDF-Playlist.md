@@ -52,7 +52,7 @@ Where each command is as follows:
 
 <td>[TYPE]</td>
 
-<td>This can be MIDI, MUS, MP3, OGG, FLAC, XMP, GME, SID, VGM, IMF280, IMF560 or IMF700 and should refer to the type of music source that is being used.</td>
+<td>This can be MIDI, MUS, MP3, OGG, SID, FLAC, M4P, RAD, IMF280, IMF560 or IMF700 <!--, XMP, GME, VGM -->  and should refer to the type of music source that is being used.</td>
 
 </tr>
 
@@ -61,7 +61,9 @@ Where each command is as follows:
 <td>[FORMAT]</td>
 
 <td>If the music is in a wadfile, this must be <b>LUMP</b>. 
-<br>If the music is a file on the hard drive this must be <b>FILE</b>.</td>
+<br>If the music is in a pack, this must be <b>PACK</b>.
+<br>If the music is a file on the hard drive this must be <b>FILE</b>.
+</td>
 
 </tr>
 
@@ -88,4 +90,4 @@ The following are examples of different playlist entries:
 \
 \
 \
-_DDF docs written by Andy Baker and Ziggy Gnarly, with updates by Andrew Apted, Andy Brewood and Luke Brennan. © EDGE Team, et al. 1998 - 2022._
+_DDF docs written by Andy Baker and Ziggy Gnarly, with updates by Andrew Apted, Andy Brewood and Luke Brennan. © EDGE Team, et al. 1998 - 2024._
