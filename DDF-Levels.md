@@ -34,6 +34,10 @@ Picture to draw after all text has been written.</td></tr>
 <tr><td>END.GRAPHIC_WAIT</td><td>[time]</td><td>
 Time to wait on each picture.</td></tr>
 
+<tr><td>END.MOVIE</td><td>[lumpname]</td><td>
+Text will always be displayed first, followed by movie playback, followed by any defined graphics for this entry.</td>
+</tr>
+
 <tr><td>END.MUSIC</td><td>[music]</td><td>
 Music to play while writing text / drawing pics, reference the [ENTRY
 NUMBER] in PLAYLIST.DDF.</td></tr>
@@ -103,6 +107,9 @@ Picture to draw after all pre-text has been printed on the screen.</td></tr>
 
 <tr><td>PRE.GRAPHIC_WAIT</td><td>[time]</td><td>
 Time to wait on each picture.</td></tr>
+
+<tr><td>PRE.MOVIE</td><td>[lumpname]</td><td>
+Text will always be displayed first, followed by movie playback, followed by any defined graphics for this entry.</td></tr>
 
 <tr><td>PRE.MUSIC</td><td>[music]</td><td>
 Music to play while writing text / drawing pics, reference the [ENTRY
@@ -204,8 +211,10 @@ Turns extra blood on for this level.</td></tr>
 <tr><td>NORMAL_BLOOD</td><td>
 Turns extra blood off for this level.</td></tr>
 
+<!--
 <tr><td>NORMAL_SKY</td><td>
 Turns off stretching the sky for mlook.</td></tr>
+-->
 
 <tr><td>RESET_PLAYER</td><td>
 Starting this level resets a players stats to the default state: health and armour are reset, all extra weapons
@@ -217,11 +226,14 @@ Enables/disables respawning for this level.</td></tr>
 <tr><td>RESURRECT_RESPAWN</td><td>
 Sets monsters to respawn by resurrecting themselves.</td></tr>
 
+<!--
 <tr><td>SHADOWS</td><td>
 Enables/disables Shadows for this level.</td></tr>
 
+
 <tr><td>STRETCH_SKY</td><td>
 Stretches the sky for mlook.</td></tr>
+-->
 
 <tr><td>TELEPORT_RESPAWN</td><td>
 Sets monsters to respawn by teleporting back to their start location.</td></tr>
@@ -316,4 +328,4 @@ The following are examples of complete level entries:
 \
 \
 \
-_DDF docs written by Andy Baker and Ziggy Gnarly, with updates by Andrew Apted, Andy Brewood and Luke Brennan. © EDGE Team, et al. 1998 - 2021._
+_DDF docs written by Andy Baker and Ziggy Gnarly, with updates by Andrew Apted, Andy Brewood and Luke Brennan. © EDGE Team, et al. 1998 - 2024._
