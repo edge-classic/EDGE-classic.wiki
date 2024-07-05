@@ -30,7 +30,7 @@ the trigger will apply to ALL the maps, almost like a global function. </map>
 </tr>
 <tr>
 <td><span class="rts">RADIUS_TRIGGER</span></td>
-<td><x><y><radius>[Low Z] [High Z]</radius></y></x></td>
+<td> &lt;x&gt; &lt;y&gt; &lt;radius&gt; [Low Z] [High Z]</td>
 <td>This defines where the center point of your trigger is,
 how large
 its radius is, and optionally, where its high and low trigger areas
@@ -49,15 +49,15 @@ and high Z values). If you use Low Z then high Z is also required. </td>
 </tr>
 <tr>
 <td><span class="rts">RECT_TRIGGER</span></td>
-<td><x1><y1><x2><y2>[Low Z] [High Z] </y2></x2></y1></x1></td>
+<td> &lt;x1&gt; &lt;y1&gt; &lt;x2&gt; &lt;y2&gt;[Low Z] [High Z] </td>
 <td>This defines a rectangular radius trigger instead of
 the normal square one. This is most useful to place a thin trigger area
 in front of a door, or some place you need a wide but narrow trigger
 area (since normal radius triggers are square, one that you need to
 cover a wide area covers a lot of unnecessary space).</td>
-<td><x1> <y1> define the lower left corner of
+<td> &lt;x1&gt; &lt;y1&gt; define the lower left corner of
 the rectangle.
-<x2> <y2> define the upper right corner of the
+&lt;x2&gt; &lt;y2&gt; define the upper right corner of the
 rectangle.
 <br>
 It's best to use your map editor to determine the exact points for the
@@ -71,8 +71,45 @@ values). If you use Low Z then high Z is also required.
 <br>
 <br>
 NOTE: close a RECT_TRIGGER with 'END_RADIUS_TRIGGER', just like a
-normal radius trigger. </y2></x2></y1></x1></td>
+normal radius trigger.</td>
 </tr>
+
+<tr>
+<td><span class="rts">SECTOR_TRIGGER_TAG</span></td>
+<td> &lt;TAG&gt; [Low Z] [High Z] </td>
+<td>This defines a script which will trigger once any sector with this tag is entered, and optionally, where it's high and low trigger areas are.
+</td>
+<td> &lt;TAG&gt; defines what sectors are included.
+
+<br>
+The optional [low Z] and [high Z] values are to create a "3D" trigger:
+one that can be walked over or under without being triggered. The [low
+Z] must be a value below [high Z] (you cannot invert the low and high Z
+values). If you use Low Z then high Z is also required.
+<br>
+<br>
+NOTE: close a SECTOR_TRIGGER_TAG with 'END_RADIUS_TRIGGER', just like a
+normal radius trigger.</td>
+</tr>
+
+<tr>
+<td><span class="rts">SECTOR_TRIGGER_INDEX</span></td>
+<td> &lt;sector number&gt; [Low Z] [High Z] </td>
+<td>This defines a script which will trigger once the sector with this number/index is entered, and optionally, where it's high and low trigger areas are.
+</td>
+<td> &lt;sector number&gt; defines what sector is included.
+
+<br>
+The optional [low Z] and [high Z] values are to create a "3D" trigger:
+one that can be walked over or under without being triggered. The [low
+Z] must be a value below [high Z] (you cannot invert the low and high Z
+values). If you use Low Z then high Z is also required.
+<br>
+<br>
+NOTE: close a SECTOR_TRIGGER_INDEX with 'END_RADIUS_TRIGGER', just like a
+normal radius trigger.</td>
+</tr>
+
 <tr>
 <td><span class="rts">END_RADIUS_TRIGGER</span></td>
 <td> </td>
@@ -99,5 +136,4 @@ will get a nasty surprise.
 \
 \
 \
-_RTS docs written by many contributors. Original RTS Docs from <a href="http://edge.sourceforge.net/rts_online/start.htm">EDGE_
-_Engine Home Page</a>. EDGE Classic updates by Yamato.  Problems with the docs, errors and comments should be directed to the Yamato at DoomWorld Forums or Arcades3d.net forum._
+_RTS docs written by many contributors._
