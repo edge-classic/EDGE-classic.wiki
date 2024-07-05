@@ -73,14 +73,19 @@ activate the trigger.
 For example: <code>HEALTH(50)</code> requires health 50 or
 higher to run.
 Without a value, the trigger activates with "any value above zero".
-</p><p>
+</p>
+<p>
 Any condition can be prefixed with "NOT_", which negates the
 condition, e.g. NOT_KEY_REDSKULL means that the trigger will only
 run when the player <b>doesn't</b> have the red skull key.
 This also works with values, for example:
 <code>NOT_HEALTH(50)</code> requires health <b>below</b> 50 to
 run.
-</p><p>
+</p>
+<p>
+Any condition can be prefixed with &quot;EXACT_&quot;, which means you must have exactly this value for the script to run: for example: <code>EXACT_HEALTH(50)</code> requires health to be exactly 50 to run.
+</p>
+<p>
 Multiple ON_CONDITION lines can be used in each trigger script,
 and they <u><b>all</b></u> have to be satisfied before the
 trigger will run.
@@ -148,5 +153,4 @@ This radius trigger script will fire off once if we are inside it and press the 
 \
 \
 \
-_RTS docs written by many contributors. Original RTS Docs from <a href="http://edge.sourceforge.net/rts_online/start.htm">EDGE_
-_Engine Home Page</a>. EDGE Classic updates by Yamato. Problems with the docs, errors and comments should be directed to the Yamato at DoomWorld Forums or Arcades3d.net forum._
+_RTS docs written by many contributors. _
