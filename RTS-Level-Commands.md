@@ -148,7 +148,13 @@ lines.
 with the same tag will be blocked, and will NOT allow players
 and monsters to pass. Only affects two-sided lines.<br><br><b>NOTE:</b> Any things (including the player) touching the line
 will get permanently stuck. Use with care!</td><td>&lt;line tag&gt; is the line tag in your map editor.
-</td></tr><tr><td><span class="rts">PLAY_SOUND</span></td><td>&lt;sound name&gt; [X] [Y] [Z]
+</td></tr>
+
+<tr><td>PLAY_MOVIE</td><td>&lt;movie name&gt;
+</td><td>Play a movie
+</td><td>&lt;movie name&gt; references a lump in a wad or file in a packfile<br><br></td></tr>
+
+<tr><td><span class="rts">PLAY_SOUND</span></td><td>&lt;sound name&gt; [X] [Y] [Z]
 </td><td>Play a sound and (optionally) define the location from where the
 sound will come.</td><td>&lt;sound&gt; references a sound name from SOUNDS.DDF.
 <p>
@@ -163,10 +169,12 @@ example. If you use [Z] then both [X] and [Y] are required.
 </p><p>
 When the coordinates are omitted, the sound will be played at
 the origin of the trigger.
-</p></td></tr><tr><td>PLAY_SOUND_BOSSMAN</td><td>&lt;sound name&gt; [X] [Y] [Z]
+</p></td></tr>
+<tr><td>PLAY_SOUND_BOSSMAN</td><td>&lt;sound name&gt; [X] [Y] [Z]
 </td><td>Play a sound at max volume
   throughout the entire level.<span style="font-weight: bold;"><br></span>
-</td><td>&lt;sound&gt; references a sound name from SOUNDS.DDF.<br><br><span style="font-weight: bold;">EDGE Classic 1.35.1 or Higher:</span> sfx location is set on player</td></tr><tr><td><span class="rts">SKILL</span></td><td>&lt;skill&gt; &lt;respawn&gt; &lt;fast&gt;</td><td>Use this to change the skill setting in mid-game.
+</td><td>&lt;sound&gt; references a sound name from SOUNDS.DDF.<br><br><span style="font-weight: bold;">EDGE Classic 1.35.1 or Higher:</span> sfx location is set on player</td></tr>
+<tr><td><span class="rts">SKILL</span></td><td>&lt;skill&gt; &lt;respawn&gt; &lt;fast&gt;</td><td>Use this to change the skill setting in mid-game.
 This won't have much effect until the next level is
 loaded.</td><td>&lt;skill&gt; is a number from 1 to 5, as follows:
 <ol><li>I'm too young to die
@@ -257,5 +265,4 @@ DOOM2's MAP08 (Tricks and Traps).
 \
 \
 \
-_RTS docs written by many contributors. Original RTS Docs from <a href="http://edge.sourceforge.net/rts_online/start.htm">EDGE_
-_Engine Home Page</a>._
+_RTS docs written by many contributors._
