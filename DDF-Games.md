@@ -23,24 +23,24 @@ The commands used for game entries are as follows:
 </tr>
 
 <tr>
-
 <td>ACCEL_SOUND</td>
-
 <td>[sound]</td>
-
 <td>Sound played during the intermission screen.</td>
-
 </tr>
 
 <tr>
-
 <td>[ANIM](#anim)</td>
-
 <td>[special]</td>
-
 <td>An animation to play -- Used in Doom and Ultimate Doom episodes.</td>
-
 </tr>
+
+<TR>
+<TD>DEFAULT_DAMAGE_FLASH</TD>
+<TD>[hex]</TD>
+<TD>Damage flashes from all sources will be that color unless specified otherwise in an individual DDFATK entry.
+<br>Example: 
+DEFAULT_DAMAGE_FLASH = #008800; //green for ChexQuest</TD>
+</TR>
 
 <tr>
 <td>DESCRIPTION</td>
@@ -145,23 +145,21 @@ The commands used for game entries are as follows:
 </tr>
 
 <tr>
-
 <td>NEXTMAP_SOUND</td>
-
 <td>[sound]</td>
-
 <td>Sound played during the intermission screen before loading the next map.</td>
-
 </tr>
 
+<TR>
+<TD>NO_SKILL_MENU</TD>
+<TD>[boolean]</TD>
+<TD>Will skip "Difficulty" menu and start selected episode at skill 2 ("Hurt Me Plenty" for Doom)</TD>
+</TR>
+
 <tr>
-
 <td>PERCENT_SOUND</td>
-
 <td>[sound]</td>
-
 <td>Sound played during the intermission screen while scoring kills, items and secrets etc.</td>
-
 </tr>
 
 <tr>
@@ -185,23 +183,21 @@ The commands used for game entries are as follows:
 </tr>
 
 <tr>
-
 <td>TITLE_GRAPHIC</td>
-
 <td>[lumpname]</td>
-
 <td>Specifies a picture to add to the sequence when the game starts. You can specify more than one graphic, separated commas.</td>
-
 </tr>
 
+<TR>
+<TD>TITLE_MOVIE</TD>
+<TD>[lumpname]</TD>
+<TD>Specifies a movie to add to the sequence when the game starts. Will always play before any defined TITLE_GRAPHIC entry in the same definition.</TD>
+</TR>
+
 <tr>
-
 <td>TITLE_MUSIC</td>
-
 <td>[music]</td>
-
 <td>Some music to play when the TITLE_GRAPHIC is displayed. Note that the game is assumed not to exist if this music does not exist, refer to [ENTRY NUMBER] in PLAYLIST.DDF.</td>
-
 </tr>
 
 <tr>
@@ -330,4 +326,4 @@ The following are examples of complete games entries:
 \
 \
 \
-_DDF docs written by Andy Baker and Ziggy Gnarly, with updates by Andrew Apted, Andy Brewood and Luke Brennan. © EDGE Team, at al. 1998 - 2021._
+_DDF docs written by Andy Baker and Ziggy Gnarly, with updates by Andrew Apted, Andy Brewood and Luke Brennan. © EDGE Team, at al. 1998 - 2024._
