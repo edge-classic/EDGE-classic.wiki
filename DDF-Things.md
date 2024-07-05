@@ -128,45 +128,32 @@ Note that ARMOUR_CLASS overrides the immunity/resistance classes.</td>
 
 </tr>
 
-<tr>
+<tr><td>CHOKE_DAMAGE.DELAY</td><td>[tics]</td><td>How often this creature takes damage due to choking.</td></tr>
 
-<td>CHOKE_DAMAGE.DEATH_STATE</td>
+<tr><td>CHOKE_DAMAGE.VAL</td><td>[float]</td><td>
+Simple damage value for when this creature is choking. It can also be combined with either the CHOKE_DAMAGE.MAX or CHOKE_DAMAGE.ERROR commands to allow a range of possible damage values.</td></tr>
 
-<td>[state]</td>
+<tr><td>CHOKE_DAMAGE.FLASH_COLOUR</td><td>[colourmap]</td><td>
+Allows a custom color to be used as the pain effect when a player is hit by choking damage.</td></tr>
 
-<td>What STATES this object should use if it dies from choking underwater. e.g. DEATHDROWN</td>
+<tr><td>CHOKE_DAMAGE.DEATH_STATE</td><td>[state]</td><td>What STATES this object should use if it dies from choking underwater. e.g. DEATHDROWN</td></tr>
 
-</tr>
+<tr><td>CHOKE_DAMAGE.PAIN_STATE</td><td>[state]</td><td>What STATES this object should use if it is in pain because of choking underwater. E.g. PAINDROWN</td></tr>
 
-<tr>
+<tr><td>CHOKE_DAMAGE.ERROR</td><td>[float]</td><td>
+When combined with the CHOKE_DAMAGE.VAL command this forces the choking damage to be calculated on a weighted average basis in the range from (CHOKE_DAMAGE.VAL - CHOKE_DAMAGE.ERROR) to (CHOKE_DAMAGE.VAL + CHOKE_DAMAGE.ERROR). The value for CHOKE_DAMAGE.ERROR should be less than the value for CHOKE_DAMAGE.VAL otherwise this won't work properly.</td></tr>
 
-<td>CHOKE_DAMAGE.DELAY</td>
+<tr><td>CHOKE_DAMAGE.MAX</td><td>[float]</td><td>
+When combined with the CHOKE_DAMAGE.VAL command this forces the choking damage to be calculated in the range from CHOKE_DAMAGE.VAL to CHOKE_DAMAGE.MAX. The value for CHOKE_DAMAGE.MAX should be more than the value for CHOKE_DAMAGE.VAL otherwise this won't work.</td></tr>
 
-<td>[tics]</td>
+<TR><TD>CHOKE_DAMAGE.OBITUARY</TD><TD>[lang]</TD><TD>
+Message shown when the player dies from choking underwater. </TD></TR>
 
-<td>How often this creature takes damage due to choking.</td>
+<tr><td>CHOKE_DAMAGE.DAMAGE_IF_BENEFIT</td><td>[benefit]</td><td>
+A list of benefits (separated by commas): Player will take choking damage if they have at least one of these benefits. See below for benefit format.  </td></tr>
 
-</tr>
-
-<tr>
-
-<td>CHOKE_DAMAGE.PAIN_STATE</td>
-
-<td>[state]</td>
-
-<td>What STATES this object should use if it is in pain because of choking underwater. E.g. PAINDROWN</td>
-
-</tr>
-
-<tr>
-
-<td>CHOKE_DAMAGE.VAL</td>
-
-<td>[float]</td>
-
-<td>Simple damage value for when this creature is choking.</td>
-
-</tr>
+<tr><td>CHOKE_DAMAGE.DAMAGE_UNLESS_BENEFIT</td><td>[benefit]</td><td>
+A list of benefits (separated by commas): Player will take choking damage unless they have at least one of these benefits. See below for benefit format.  </td></tr>
 
 <tr>
 
@@ -395,13 +382,15 @@ Note: old QUADRATIC and LINEAR types have been depricated.</td>
 </tr>
 
 <tr>
-
 <td>FALLING_SOUND</td>
-
 <td>[sound]</td>
-
 <td>Players only. Sound made when falling from a really great height.</td>
+</tr>
 
+<tr>
+<td>FALLPAIN_SOUND</td>
+<td>[sound]</td>
+<td>Players only. Sound made when the player is hurt from a big fall.</td>
 </tr>
 
 <tr>
@@ -640,6 +629,12 @@ IMMUNITY_CLASS=CV; //immune against close attacks and attacks of a custom Attack
 </tr>
 
 <tr>
+<td>MODEL_ROTATE</td>
+<td>[integer]</td>
+<td>Will rotate left or right by the given (positive or negative) number of degrees. Used to correct imported models whose rotations are wrong. Default is 0.</td>
+</tr>
+
+<tr>
 
 <td>MODEL_SCALE</td>
 
@@ -650,23 +645,21 @@ IMMUNITY_CLASS=CV; //immune against close attacks and attacks of a custom Attack
 </tr>
 
 <tr>
-
 <td>MODEL_SKIN</td>
-
 <td>[integer]</td>
-
 <td>Up to nine skins can currently be used (1 to 9). Skins must be defined in DDFImages</td>
-
 </tr>
 
 <tr>
+<td>MORPH_TIMEOUT</td>
+<td>[tics]</td>
+<td>Force object into it's MORPH states after a period of time. If it has no "MORPH" state then the thing is simply removed.</td>
+</tr>
 
+<tr>
 <td>NOWAY_SOUND</td>
-
 <td>[sound]</td>
-
 <td>Sound the creature (player) makes when they try to use an object they can't.</td>
-
 </tr>
 
 <tr>
@@ -1362,11 +1355,14 @@ WEAKNESS.CLASS=CV; //weak against close attacks and attacks of a custom Attack_c
 </tr>
 
 <tr>
-
 <td>IMMORTAL</td>
-
 <td>Never takes damage from attacks, but will go into pain states as usual.</td>
+</tr>
 
+<tr>
+<td>IMMOVABLE</td>
+<td>Makes this thing be unaffected by thrust from attack impacts irrespective 
+of whether it has a small MASS or a very large one </td>
 </tr>
 
 <tr>
@@ -2351,6 +2347,9 @@ Similar to the previous JUMP_LIQUID action, except this only triggers if the thi
 
 </tr>
 
+<tr><td>MORPH</td><td>
+Allows a thing to turn into another thing. Identical behaviour to BECOME, except health is filled up. </td></tr>
+
 <tr><td>NOISE_ALERT</td><td>
 Will cause nearby monsters to be alerted. Add it to a monsters death states so his final groan will warn nearby monsters to expect trouble ;)</td></tr>
 
@@ -2493,11 +2492,17 @@ Usage is: RTS_DISABLE_TAGGED(tagNum)</td>
 </tr>
 
 <tr>
-
 <td>CLEAR_INVULNERABLE</td>
-
 <td>Used to make monsters with shielded/blocking states (like the Centaurs in Hexen).</td>
+</tr>
 
+<tr>
+<td>SET_PAINCHANCE</td>
+<td>Used like SET_PAINCHANCE(0%) and will dynamically change a monsters painchance.
+<br>Possible usage: if we do SET_PAINCHANCE(0%) at the start of a lengthy PAIN state,
+this will make sure the whole animation is played out and won't be interrupted by another
+ shot which would normally make us re-start the pain animation again.
+</td>
 </tr>
 
 <tr>
@@ -2621,19 +2626,22 @@ Usage is: RTS_DISABLE_TAGGED(tagNum)</td>
 </tr>
 
 <tr>
-
 <td>TURN_RANDOM</td>
-
 <td>Turns the object randomly between the current angle and that specified in brackets.</td>
-
 </tr>
 
+
+<tr><td>UNBECOME</td><td>
+Return a thing to it's original type if it has suffered a BECOME() previously.
+<br>If it has not been BECOMEd previously then nothing will happen.</td></tr>
+
+<tr><td>UNMORPH</td><td>
+Return a thing to it's original type if it has suffered a MORPH() previously.
+<br>If it has not been MORPHed previously then nothing will happen.</td></tr>
+
 <tr>
-
 <td>WALKSOUND_CHASE</td>
-
 <td>CHASE + play walksound.</td>
-
 </tr>
 
 </tbody>
@@ -3264,4 +3272,4 @@ Everything in the gameworld stops, except the player! This includes any rockets 
 \
 \
 \
-_DDF docs written by Andy Baker and Ziggy Gnarly, with updates by Andrew Apted, Andy Brewood and Luke Brennan. © EDGE Team, et al. 1998 - 2022._
+_DDF docs written by Andy Baker and Ziggy Gnarly, with updates by Andrew Apted, Andy Brewood and Luke Brennan. © EDGE Team, et al. 1998 - 2024._
