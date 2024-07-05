@@ -74,6 +74,9 @@ In both DDFLINE and DDFSECT, each entry consists of a unique mapnumber, enclosed
 When combined with GLASS=TRUE, will replace the mid-texture with this one instead of just removing it i.e. for shooting out a vent and replacing it with a broken vent. See GLASS command below.</td>
 </tr>
 
+<tr><td>S</td><td>CEILING_BOB</td><td>[integer]</td><td>
+Surface will rise and fall rhythmically in a wave pattern, with peak values governed by the value passed to it </td></tr>
+
 <tr>
 <td>L,S</td>
 
@@ -459,6 +462,10 @@ When combined with GLASS=TRUE, will replace the mid-texture with this one instea
 
 </tr>
 
+
+<tr><td>S</td><td>FLOOR_BOB</td><td>[integer]</td><td>
+Surface will rise and fall rhythmically in a wave pattern, with peak values governed by the value passed to it </td></tr>
+
 <tr>
 
 <td>L,S</td>
@@ -652,25 +659,30 @@ When combined with GLASS=TRUE, will replace the mid-texture with this one instea
 </tr>
 
 <tr>
-
 <td>L,S</td>
-
 <td>FLOOR.WAIT_TIME</td>
-
 <td>[time]</td>
-
 <td>The time to wait before floor begins moving at all.</td>
-
 </tr>
 
 <tr>
-
 <td>S</td>
+<td>FOG_COLOR</td>
+<td>[colmap entry]</td>
+<td>Sets the fog color of the sector to the RGB value of the provided colormap entry in colmap.ddf.</td>
+</tr>
 
+<tr>
+<td>S</td>
+<td>FOG_DENSITY</td>
+<td>[percentage]</td>
+<td>Sets the fog density for the sector to the provided percentage.</td>
+</tr>
+
+<tr>
+<td>S</td>
 <td>FRICTION</td>
-
 <td>[float]</td>
-
 <td>Specifies the amount of friction there is to moving through this sector. 1 is normal. Less than this and you slide like crazy, more than this and you get bogged.</td>
 </tr>
 
@@ -1938,4 +1950,4 @@ The following key types can be used in EDGE.
 \
 \
 \
-_DDF docs written by Andy Baker and Ziggy Gnarly, with updates by Andrew Apted, Andy Brewood and Luke Brennan. © EDGE Team, et al. 1998 - 2022._
+_DDF docs written by Andy Baker and Ziggy Gnarly, with updates by Andrew Apted, Andy Brewood and Luke Brennan. © EDGE Team, et al. 1998 - 2024._
