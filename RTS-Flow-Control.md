@@ -197,5 +197,4 @@ and "run over" each other, so you would only see the final TIP.
 \
 \
 \
-_RTS docs written by many contributors. Original RTS Docs from <a href="http://edge.sourceforge.net/rts_online/start.htm">EDGE_
-_Engine Home Page</a>. EDGE Classic updates by Yamato. Problems with the docs, errors and comments should be directed to the Yamato at DoomWorld Forums or Arcades3d.net forum._
+_RTS docs written by many contributors. _
