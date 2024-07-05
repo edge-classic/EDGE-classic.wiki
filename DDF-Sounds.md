@@ -86,14 +86,16 @@ The commands used for sound entries are as follows:
 </tr>
 
 <tr>
-
 <td>VOLUME</td>
-
 <td>[percentage]</td>
-
 <td>Sound volume</td>
-
 </tr>
+
+<TR>
+<TD>PC_SPEAKER_LUMP</TD>
+<TD>[lumpname]</TD>
+<TD>The name of the alternate SFX lump in the wad file when in PC Speaker Mode </TD>
+</TR>
 
 </tbody>
 
@@ -110,4 +112,4 @@ The following is an example of a complete sound entry:
 \
 \
 \
-_DDF docs written by Andy Baker and Ziggy Gnarly, with updates by Andrew Apted, Andy Brewood and Luke Brennan. © EDGE Team, et al. 1998 - 2021._
+_DDF docs written by Andy Baker and Ziggy Gnarly, with updates by Andrew Apted, Andy Brewood and Luke Brennan. © EDGE Team, et al. 1998 - 2024._
