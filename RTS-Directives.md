@@ -29,6 +29,15 @@ should be placed at the top of your script.
 </td>
 </tr>
 <tr>
+<td><span class="rts">#CLEAR_MAP</span></td>
+<td>&lt;MapName&gt;</td>
+<td>It clears all scripts that are associated with a given map.
+
+</td>
+<td>For example, DOOM2 MAP07's functions that lower the four outer walls and raise the exit step being triggered by certain monsters deaths probably wouldn't be good to have if map07 in your TC doesn't need this effect. 
+</td>
+</tr>
+<tr>
 <td><span class="rts">#VERSION</span></td>
 <td></td>
 <td>This entry specifies the version of EDGE that the RTS
@@ -54,5 +63,4 @@ The &lt;value&gt; could be an offset value for your RTS tips.</td>
 \
 \
 \
-_RTS docs written by many contributors. Original RTS Docs from <a href="http://edge.sourceforge.net/rts_online/start.htm">EDGE_
-_Engine Home Page</a>. EDGE Classic updates by Yamato. Problems with the docs, errors and comments should be directed to the Yamato at DoomWorld Forums or Arcades3d.net forum._
+_RTS docs written by many contributors. _
