@@ -63,7 +63,7 @@ Where each command is as follows:
 
 <td>[IMAGE_TYPE]</td>
 
-<td>This can be either COLOUR, BUILTIN, FILE, or LUMP. The most useful two are FILE (for external images) and LUMP (for internal wad lump images).</td>
+<td>This can be either COLOUR, BUILTIN, PACK, FILE, or LUMP. The most useful two are PACK (for images in an .EPK file) and LUMP (for internal wad lump images).</td>
 
 </tr>
 
@@ -71,7 +71,7 @@ Where each command is as follows:
 
 <td>[FORMAT]</td>
 
-<td>Only used if the image type is LUMP and must be JPG or PNG or TGA depending on the image to be used.</td>
+<td>Only used if the image type is LUMP and must be JPG, PNG, TGA or DOOM depending on the image to be used.</td>
 
 </tr>
 
@@ -154,74 +154,70 @@ The following is a list of additional commands that are accepted by each image e
 <tbody>
 
 <tr>
-
 <th>COMMAND</th>
-
 <th>TYPE</th>
-
 <th>EXPLANATION</th>
-
 </tr>
 
 <tr>
-
 <td>X_OFFSET</td>
-
 <td>[integer]</td>
-
 <td>The X offset for sprites.</td>
-
 </tr>
 
 <tr>
-
 <td>Y_OFFSET</td>
-
 <td>[integer]</td>
-
 <td>The Y offset for sprites.</td>
-
 </tr>
 
 <tr>
-
 <td>SCALE</td>
-
 <td>[float]</td>
-
 <td>Bigger scale makes the image bigger (cover more space)</td>
-
 </tr>
 
 <tr>
-
 <td>ASPECT</td>
-
 <td>[float]</td>
-
 <td>Bigger aspect makes the image wider (height is unchanged)</td>
-
 </tr>
 
 <tr>
-
 <td>FIX_TRANS</td>
-
 <td>BLACKEN</td>
-
 <td>Ensures that every completely transparent pixel (alpha=0) in the image is black. If you are getting a wierd green/purple/white/blue border around your PNG sprites, this fixes it!</td>
-
 </tr>
 
 <tr>
-
 <td>SPECIAL</td>
-
 <td>[[special]](#special)</td>
-
 <td>A comma separated list of special flags. See below.</td>
-
 </tr>
+
+<TR>
+<TD>IS_FONT</TD>
+<TD>[bool]</TD>
+<TD>Needed when using an image in conjunction with the new IMAGE DDFFONT type. Will automatically set the background to transparent (if it isn't already), as well as apply the required mip/clamping flags to the texture</TD>
+</TR>
+
+<TR>
+<TD>ROTATE_HUE </TD>
+<TD>[integer]</TD>
+<TD>Changes the hue of the given image while keeping other values the same. Valid range is -1800 to 1800. Default of 0</TD>
+</TR>
+
+<TR>
+<TD>BRIGHTNESS </TD>
+<TD>[integer]</TD>
+<TD>Will affect HSV Saturation and Value color components for the specified image. Valid range is 0 to 255.</TD>
+</TR>
+
+<TR>
+<TD>SATURATION </TD>
+<TD>[integer]</TD>
+<TD>Will affect HSV Saturation and Value color components for the specified image. Valid range is 0 to 255.</TD>
+</TR>
 
 </tbody>
 
@@ -310,4 +306,4 @@ The following is an example of a complete image entry:
 \
 \
 \
-_DDF docs written by Andy Baker and Ziggy Gnarly, with updates by Andrew Apted, Andy Brewood and Luke Brennan. © EDGE Team, et al. 1998 - 2023._
+_DDF docs written by Andy Baker and Ziggy Gnarly, with updates by Andrew Apted, Andy Brewood and Luke Brennan. © EDGE Team, et al. 1998 - 2024._
