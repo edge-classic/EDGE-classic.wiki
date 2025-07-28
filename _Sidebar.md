@@ -44,6 +44,3 @@
 &nbsp;&nbsp;&nbsp;&nbsp;<a href="https://github.com/edge-classic/EDGE-classic/wiki/Tutorial-2:-Creating-an-Enemy">Creating an Enemy</a><br />
 &nbsp;&nbsp;&nbsp;&nbsp;<a href="https://github.com/edge-classic/EDGE-classic/wiki/Tutorial-3:-Creating-a-Friendly-Creature">Creating a Friendly Creature</a><br />
 </details>
-
-<a href="https://github.com/edge-classic/EDGE-classic/wiki/Compiling-EDGE-Classic">Compiling EDGE-Classic</a>
-
