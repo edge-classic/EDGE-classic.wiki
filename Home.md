@@ -1,25 +1,24 @@
-Welcome to the EDGE-Classic wiki! Here you can find information on running the game, as well as documents on the COAL, DDF, and RTS systems that EDGE-Classic uses to leverage its advanced features.
+Welcome to the EDGE-Classic wiki! Here you can find information on running the game, as well as documents on the COAL, DDF, Lua, and RTS systems that EDGE-Classic uses to leverage its advanced features.
 
 ## EDGE-Classic: First Run
-On the first run of EDGE_classic a series of folders will be created (for storing savegames, screenshots, cache etc). 
-They will be created in the users home directory, and the location of this directory is system-dependant. If you open the in-game console and type the command OPENHOME, it will open a system file explorer in this directory.
+On the first run of EDGE-Classic, a series of folders will be created (for storing savegames, screenshots, cache etc). 
+They will be created in the user's home directory, and the location of this directory is system-dependent. If you open the in-game console and type the command "browse", it will open a system file explorer in this directory.
 
-If you would prefer EDGE-Classic to instead store all the information in the same place as the edge-classic.exe, then you can run it with the commandline "-portable".
+If you would prefer EDGE-Classic to instead store all the information in the same place as the edge-classic.exe, then you can run it with the "-portable" command-line parameter. Running this command will enable portable mode for all subsequent launches. To revert to non-portable mode, delete the "edge-classic.cfg" that is co-located with edge-classic.exe.
 
-By default, EDGE-Classic will look in it's own folder to see if there are any iwads present. 
-
-
-## Running EDGE-Classic
+## Selecting and Launching a Game
 Assuming that you don't have a graphical launcher (such as [Doom P.A.L](http://firstgen.no-ip.com/doompal/about.htm), by our very own Lobo), the most basic invocation of EDGE-Classic from the command line is:
 
 `edge-classic.exe -iwad path/to/game/iwad`
 
-Where the iwad file is DOOM.WAD, DOOM2.WAD, or any other IWAD supported by EDGE-Classic. 
+Where the IWAD file is DOOM.WAD, DOOM2.WAD, or any other IWAD supported by EDGE-Classic. If the -iwad parameter is not supplied, EDGE-Classic will check locations defined by the DOOMWADDIR and DOOMWADPATH environment variables (if present), then the user's home directory, and lastly the program directory. If any valid IWADs are found, the user will be presented with a dialog allowing them to select which one to launch. If none are found, the program will inform the user and exit.
 
 If you want to run mods or additional maps,  
 specify those with the `-file` parameter, like so:
 
 `edge-classic.exe -iwad /path/to/game/iwad -file /path/to/pwad`
+
+Files can also be added to the launch order via dragggin and dropping them onto edge-classic.exe from a file explorer.
 
 ## List of command-line arguments for EDGE-Classic
 `borderless `- sets display mode to borderless
@@ -34,17 +33,13 @@ specify those with the `-file` parameter, like so:
 
 `res <number> <number>` - sets resolution (width x height)
 
-`bpp <number>` - sets display depth (legacy, probably doesn't work)
+`bpp <number>` - sets display depth (legacy feature, unlikely to work with modern displays)
 
-`dlights/nodlights` - toggle dynamic lights
+`dlights/nodlights` - enable/disable dynamic lights
 
 `respawn `- enemies eventually respawn after death
 
 `newnmrespawn `- like respawn, but uses the 'resurrect' respawn style for monsters (versus teleporting back in)
-
-`goobers `- alters map geometry to mimic wolfenstein 3d (can break maps)
-
-`fliplevels `- mirror game world
 
 `config <path>` - specific config file to use
 
@@ -124,8 +119,7 @@ home <path> - override path to use for logs, screenshots, config storage, etc
 
 `crouching/nocrouching` - toggle crouching
 
-
-also any CVAR+a value will set the CVAR if it is editable by the user
+Also, any CVAR + a value will set the CVAR from the command line if it is editable by the user
 
 
 
