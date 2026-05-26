@@ -52,7 +52,7 @@ An action-packed gameplay mod that puts you in the boots of the political incorr
 
 
 
-* [Heathen](https://www.moddb.com/mods/edge-classic-add-ons/addons/heathen-v1)
+* [Heathen](https://www.moddb.com/mods/edge-classic-add-ons/addons/heathen)
 
 ![heathen](https://user-images.githubusercontent.com/58537100/146609610-5384636a-9ebd-4b0b-9b50-ed1422d09e90.jpg)
 
